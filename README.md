@@ -1,52 +1,74 @@
-Multi-SI Coordination: Reviewer Reproduction Package
-====================================================
+# Game-Theoretic Stability Conditions for Multi-Agent AI Coordination Under Physical Constraints
 
-This repository contains the manuscript sources, proofs (in-paper appendices),
-and a fully scripted figure and validation pipeline. The goal is to make
-reviewer verification fast and unambiguous.
+Manuscript sources, supplementary information, and a fully scripted reproduction
+pipeline for the paper submitted to *PNAS Nexus*.
 
-Repository layout
------------------
-- `paper/` — manuscript sources (`main.tex`, `ref.bib`) and required figures.
-- `paper/figures/` — PDF figures referenced by `paper/main.tex`.
-- `reproduction/` — scripts and data for figure generation and validation.
+**Author:** Martin Hofmann (martin.hofmann@tu-ilmenau.de), Technische Universität Ilmenau
+**Co-authors:** Johannes Viehweg (FH Kufstein Tirol); Patrick Mäder (TU Ilmenau / FSU Jena / iDiv)
 
-Reviewer verification checklist
--------------------------------
-1) Install requirements:
-   ```
-   python -m venv .venv
-   . .venv/bin/activate
-   pip install -r reproduction/requirements.txt
-   ```
-2) Generate all figures:
-   ```
-   python reproduction/generate_figures.py
-   ```
-3) Validate outputs:
-   ```
-   python reproduction/validate_outputs.py
-   python reproduction/validate_figures.py
-   python reproduction/validate_proofs.py
-   ```
-4) Build the paper PDF:
-   ```
-   cd paper
-   tectonic -X compile main.tex
-   ```
+## Summary
 
-Where proofs live
------------------
-All formal proofs are contained in `paper/main.tex` (Supplementary Information).
+We analyze when multiple independently developed AI systems can coordinate stably,
+subject to physical constraints from information theory, thermodynamics, and relativity.
+The paper proves that strategic hedging is unavoidable, establishes a simulation
+incompleteness result that rules out peer-to-peer internal verification, derives three
+necessary-and-sufficient conditions for stable mediated coordination, and shows that
+human institutions can mediate through observable weakness rather than superior capability.
+All quantitative claims (stability volumes, sensitivity, Sobol indices) are reproducible
+from the scripts in `reproduction/`.
 
-Key validation artifacts
-------------------------
-- `reproduction/documentation/FIGURE_VALIDATION.md`
-- `reproduction/documentation/PROOF_VALIDATION.md`
-- `reproduction/documentation/revision_experiments_final/RESULTS.md`
-- `reproduction/documentation/revision_experiments_final/RESULTS.json`
+## Repository layout
 
-Notes
------
-- Under the conservative plausible ranges in the paper, worst-case C2* participation
-  requires N >= 10 (see `python reproduction/validate_outputs.py` for the printed ranges).
+```
+paper/                       Manuscript sources (PNAS Nexus / OUP template)
+  main.tex                   Main article (oup-authoring-template)
+  si.tex                     Supplementary Information (S-numbered)
+  ref.bib                    Bibliography
+  figures/                   Figures referenced by main.tex (4) and si.tex (8)
+  main.pdf, si.pdf           Compiled PDFs
+  oup-authoring-template.cls Vendored PNAS Nexus / OUP class
+  oup-plain.bst              Vendored bibliography style (numbered)
+reproduction/                Scripts and data to regenerate all figures and validate results
+  generate_figures.py        Regenerate every figure in paper/figures/
+  validate_figures.py        Check generated figures against the committed set
+  validate_outputs.py        Reproduce and check the numerical results (volumes, sensitivity)
+  validate_proofs.py         Symbolic checks of the analytical results
+  run_revision_experiments.py  Monte Carlo / Sobol experiment driver
+  repro/                     Reusable model, figure, and metric modules
+  documentation/             Validation reports and experiment results
+  requirements.txt           Python dependencies
+```
+
+## Build the paper
+
+```
+cd paper
+tectonic -X compile main.tex
+tectonic -X compile si.tex
+```
+
+The `oup-authoring-template` class and `oup-plain.bst` are bundled in `paper/`, so no
+external template download is needed. A standard `pdflatex` + `bibtex` toolchain also works.
+The PNAS Nexus masthead logo is added by the publisher at production and is intentionally
+suppressed in local builds.
+
+## Reproduce figures and results
+
+```
+python -m venv .venv && . .venv/bin/activate
+pip install -r reproduction/requirements.txt
+
+python reproduction/generate_figures.py     # regenerate paper/figures/
+python reproduction/validate_figures.py      # verify figures
+python reproduction/validate_outputs.py      # verify numerical results
+python reproduction/validate_proofs.py       # verify analytical results
+```
+
+Validation reports are written under `reproduction/documentation/`.
+
+## License and citation
+
+The manuscript text and figures are © the authors. The `oup-authoring-template` class
+and `oup-plain.bst` are redistributed under the LaTeX Project Public License (LPPL).
+Please cite the *PNAS Nexus* article once published; until then, cite this repository
+and contact martin.hofmann@tu-ilmenau.de.

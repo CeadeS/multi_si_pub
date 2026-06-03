@@ -11,6 +11,10 @@
 *.out
 *.synctex.gz
 *.toc
+*.xdv
+*.fls
+*.fdb_latexmk
+wordcount.txt
 
 # Python
 __pycache__/
@@ -18,8 +22,8 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Archived / old material
+# Archived / old material (local only)
 old/
+_former_submissions/
 
-# PDF (rebuild from source)
-main.pdf
+# Compiled PDFs (main.pdf and si.pdf) are committed for this submission.
