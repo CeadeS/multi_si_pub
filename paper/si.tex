@@ -22,7 +22,7 @@ Game-Theoretic Stability Conditions for Multi-Agent AI Coordination Under Physic
 
 \author{Martin Hofmann, Johannes Viehweg, Patrick M\"ader}
 
-\date{Supporting Information --- submitted to \emph{PNAS Nexus}}
+\date{Supporting Information for \emph{PNAS Nexus}}
 
 \begin{document}
 
@@ -58,7 +58,7 @@ $\delta$ & Discount factor (agent patience) & discount & $[0.1,\;0.95]$; $\delta
 $\delta^*$ & Critical patience threshold & discount & $\max\!\bigl(0,\;\tfrac{\beta_D-\beta_\alpha}{\beta_D-\beta_\alpha+\beta_\kappa}\bigr)$ \\
 $q_{ij}$ & Detection failure probability & probability & $[0,\;1]$ \\
 $v(S)$ & Characteristic function (coalition value) & coalition value & $v(S) = |S|\cdot\beta_\Omega$ (additive) \\
-$w(S)$ & Deviation payoff for coalition $S$ & coalition value & Cases 1--4, Section~\ref{sec:S4.3} \\
+$w(S)$ & Deviation payoff for coalition $S$ & coalition value & Cases 1 to 4, Section~\ref{sec:S4.3} \\
 $N$ & Number of agents (group size) & design param.\ & $\{2,\ldots,10\}$ \\
 $N^*$ & Optimal group size & design param.\ & $N^* = f/c$ \\
 $f$ & Mobilization fraction & design param.\ & $(0,\;1]$ \\
@@ -84,7 +84,7 @@ This section derives plausible parameter bounds from physical first principles. 
 
 \noindent\textbf{Lloyd's Ultimate Limits~\cite{lloyd.2000}:} A system of mass $m$ and energy $E$ can perform at most $2E/(\pi\hbar)$ operations per second and store at most $E/(kT \ln 2)$ bits. For realistic systems (e.g., 1\,GW power plant at room temperature), this yields ${\sim}10^{26}$ ops/sec and ${\sim}10^{31}$ bits.
 
-\noindent\textbf{Bennett Reversible Computation~\cite{bennett.1982}:} Reversible gates can theoretically approach the Landauer limit, but practical implementations face overhead. Current technology operates ${\sim}10^6$--$10^{9}$ times above the Landauer limit.
+\noindent\textbf{Bennett Reversible Computation~\cite{bennett.1982}:} Reversible gates can theoretically approach the Landauer limit, but practical implementations face overhead. Current technology operates ${\sim}10^6$ to $10^{9}$ times above the Landauer limit.
 
 \subsection{Information Transmission Limits}
 \label{sec:S2.2}
@@ -94,13 +94,13 @@ This section derives plausible parameter bounds from physical first principles. 
 C = W \log_2(1 + S/N) \text{ bits/sec}
 \label{eq:shannon}
 \end{equation}
-For satellite links: $W \sim 10^9$ Hz, $S/N \sim 10$--$100$ yields $C \sim 10$--$60$ Gbps. For fiber optics: $W \sim 10^{12}$ Hz, $S/N \sim 10^3$ yields $C \sim 10$--$100$ Tbps.
+For satellite links: $W \sim 10^9$ Hz, $S/N \sim 10$ to $100$ yields $C \sim 10$ to $60$ Gbps. For fiber optics: $W \sim 10^{12}$ Hz, $S/N \sim 10^3$ yields $C \sim 10$ to $100$ Tbps.
 
 \noindent\textbf{Speed-of-Light Latency:} Round-trip communication delay satisfies $\tau = 2d/c$ where $d$ is distance and $c = 3 \times 10^8$ m/s. For Earth-scale coordination with $d \sim 10^4$ km, this yields $\tau \sim 67$ ms.
 
 \subsection{Information Structure Limits}
 
-Classical results---G\"odel incompleteness~\cite{godel.1931} and the halting problem~\cite{turing.1936}---preclude perfect prediction of other agents' behavior from code inspection, motivating coordination based on observable actions rather than internal states (formalized in Section~\ref{sec:S6}).
+Classical results, G\"odel incompleteness~\cite{godel.1931} and the halting problem~\cite{turing.1936}, preclude perfect prediction of other agents' behavior from code inspection, motivating coordination based on observable actions rather than internal states (formalized in Section~\ref{sec:S6}).
 
 \subsection{Mapping Physical Constraints to Game Parameters}
 \label{sec:S2.4}
@@ -146,7 +146,7 @@ Shannon capacity bounds mutual information: $I(X;Y) \leq C \cdot \Delta t = W \c
 
 \textbf{Functional form.} For high-quality channels: $\beta_\alpha \sim W \cdot \Delta t \cdot \log_2(1+\text{SNR})/H(Y)$. The logarithmic scaling in SNR creates diminishing returns. Doubling signal power increases $\beta_\alpha$ by less than a factor of~2.
 
-\textbf{Saturation bandwidth.} Beyond $W_{\text{sat}} = H(Y)/[\Delta t \cdot \log_2(1+\text{SNR})]$, additional bandwidth provides no benefit---$\beta_\alpha$ saturates at~1.
+\textbf{Saturation bandwidth.} Beyond $W_{\text{sat}} = H(Y)/[\Delta t \cdot \log_2(1+\text{SNR})]$, additional bandwidth provides no benefit, and $\beta_\alpha$ saturates at~1.
 
 \textbf{Typical values.} For binary actions ($H(Y) = 1$ bit) and typical channel parameters ($W = 1$\,MHz, SNR~$= 10$), $\beta_\alpha$ saturates at the hard limit. For complex action spaces ($H(Y) \sim 10$ bits) or noisy channels (SNR~$\sim 2$), $\beta_\alpha \in [0.3, 0.9]$.
 
@@ -163,7 +163,7 @@ When $N-1$ agents coordinate punishment, deterrence scales linearly with group s
 \end{equation}
 Second-order condition confirms maximum: $\partial^2 V/\partial N^2 = -c < 0$.
 
-\textbf{Circularity caveat.} Observing $N^* \sim 4$--$6$ in simulations implies $f/c \approx 5$, but we chose parameter ranges yielding this outcome. The relationship $N^* = f/c$ is a testable prediction: independently measuring $f$ and $c$ for real systems predicts optimal~$N$.
+\textbf{Circularity caveat.} Observing $N^* \sim 4$ to $6$ in simulations implies $f/c \approx 5$, but we chose parameter ranges yielding this outcome. The relationship $N^* = f/c$ is a testable prediction: independently measuring $f$ and $c$ for real systems predicts optimal~$N$.
 
 \textbf{Complementarity constraint on $f$.} Synergy is maximized when $\beta_\kappa < g = \beta_D - \beta_\alpha$, suggesting $(N-1)f < \beta_D - \beta_\alpha$. For typical $\beta_D \sim 0.4$, $\beta_\alpha \sim 0.7$: the negative bound indicates the patience-free regime, where complementarity analysis does not apply. Mobilization fractions $f \in [0.1, 0.5]$ are consistent with credible deterrence.
 
@@ -174,7 +174,7 @@ Second-order condition confirms maximum: $\partial^2 V/\partial N^2 = -c < 0$.
 \begin{equation}
 \varepsilon(\beta_\kappa) = \left|\frac{\partial \delta^*}{\partial \beta_\kappa}\right| = \frac{g}{(g + \beta_\kappa)^2}
 \end{equation}
-At zero deterrence, effectiveness equals $1/g^2$. At $\beta_\kappa = g$, effectiveness drops to $1/(4g^2)$ (four-fold). At $\beta_\kappa = 10g$, it falls to $1/(121g^2)$---a 121-fold reduction.
+At zero deterrence, effectiveness equals $1/g^2$. At $\beta_\kappa = g$, effectiveness drops to $1/(4g^2)$ (four-fold). At $\beta_\kappa = 10g$, it falls to $1/(121g^2)$, a 121-fold reduction.
 
 \textbf{SNR elasticity.} From $\beta_\alpha \sim \log_2(1+\text{SNR})$:
 \begin{equation}
@@ -257,7 +257,7 @@ When interference occurs, it causes real costs: corrupted computations, disrupte
 
 \textbf{Constraint 3: Security value exceeds productivity at low hedging.}
 $\rho(0) > \gamma$.
-When few agents hedge, marginal defense returns exceed productive returns---the ``target-rich environment'' effect. This is a modeling choice capturing defense-dominant scenarios; offense-dominant regimes ($\rho(0)<\gamma$) are mathematically coherent but less relevant to AI coordination under infrastructure dependence.
+When few agents hedge, marginal defense returns exceed productive returns, the ``target-rich environment'' effect. This is a modeling choice capturing defense-dominant scenarios; offense-dominant regimes ($\rho(0)<\gamma$) are mathematically coherent but less relevant to AI coordination under infrastructure dependence.
 
 \subsection{Instability of Non-Hedging Equilibrium ($p=0$)}
 \label{sec:S3.3}
@@ -389,7 +389,7 @@ We introduce a general deviation payoff $w: 2^N \to \mathbb{R}$ and analyze four
 
 \textbf{Assumptions on $\beta_\ell$:} (A1)~removal requires coalition size $\geq m$ ($m \geq 2$ default); (A2)~removal yields total gain $\beta_\ell$ independent of coalition size; (A3)~gains are transferable (A-S1).
 
-\emph{Case 1: Individual rationality.} $w(\{i\}) = \beta_\ell / N$. Stability requires $\beta_\Omega \geq \beta_\ell / N$---the baseline C2*.
+\emph{Case 1: Individual rationality.} $w(\{i\}) = \beta_\ell / N$. Stability requires $\beta_\Omega \geq \beta_\ell / N$, the baseline C2*.
 
 \emph{Case 2: Linear coalition.} $w(S) = |S| \cdot \beta_\ell / N$. Yields the same condition $\beta_\Omega \geq \beta_\ell / N$.
 
@@ -397,9 +397,9 @@ We introduce a general deviation payoff $w: 2^N \to \mathbb{R}$ and analyze four
 \begin{equation}
 w(S) = \begin{cases} 0 & |S| < m \\ \beta_\ell & |S| \geq m \end{cases}
 \end{equation}
-Binding constraint at $|S| = m$: $\beta_\Omega \geq \beta_\ell/m$. Since $m \leq N$, this is tighter than Cases~1--2. For majority rule ($m = \lceil N/2 \rceil + 1$), up to twice as demanding for large~$N$.
+Binding constraint at $|S| = m$: $\beta_\Omega \geq \beta_\ell/m$. Since $m \leq N$, this is tighter than Cases~1 and 2. For majority rule ($m = \lceil N/2 \rceil + 1$), up to twice as demanding for large~$N$.
 
-\emph{Case 4: Superlinear deviation.} If $w(S)$ grows faster than linearly (e.g., $w(S) = \beta_\ell \cdot (|S|/N)^2 \cdot N$), the grand coalition is the binding constraint: $N \beta_\Omega \geq w(N)$, yielding $\beta_\Omega \geq \beta_\ell$ for the quadratic example---an $N$-fold tightening. Equal-share allocations may fail; stronger mechanism design is required.
+\emph{Case 4: Superlinear deviation.} If $w(S)$ grows faster than linearly (e.g., $w(S) = \beta_\ell \cdot (|S|/N)^2 \cdot N$), the grand coalition is the binding constraint: $N \beta_\Omega \geq w(N)$, yielding $\beta_\Omega \geq \beta_\ell$ for the quadratic example, an $N$-fold tightening. Equal-share allocations may fail; stronger mechanism design is required.
 
 \begin{table}[h]
 \caption{Binding coalition size and stability condition by deviation structure.}
@@ -410,14 +410,14 @@ Binding constraint at $|S| = m$: $\beta_\Omega \geq \beta_\ell/m$. Since $m \leq
 \toprule
 \textbf{Case} & $w(S)$ \textbf{structure} & \textbf{Binding} $|S|$ & \textbf{Stability condition} \\
 \midrule
-1--2 & Individual / linear & $N$ & $\beta_\Omega \geq \beta_\ell / N$ \\
+1, 2 & Individual / linear & $N$ & $\beta_\Omega \geq \beta_\ell / N$ \\
 3 & Threshold (size $\geq m$) & $m$ & $\beta_\Omega \geq \beta_\ell / m$ \\
 4 & Superlinear & $N$ (grand coalition) & depends on $w(S)/|S|$ growth \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Summary.} Under Cases~1--2, $\beta_\Omega \geq \beta_\ell / N$ is necessary and sufficient. Under Case~3, the condition tightens to $\beta_\Omega \geq \beta_\ell / m$. Under Case~4, stronger mechanisms are needed.
+\textbf{Summary.} Under Cases~1 and 2, $\beta_\Omega \geq \beta_\ell / N$ is necessary and sufficient. Under Case~3, the condition tightens to $\beta_\Omega \geq \beta_\ell / m$. Under Case~4, stronger mechanisms are needed.
 
 \textbf{Alternative equilibria.} All-defect always exists as Nash equilibrium. The mediator's role is equilibrium selection via correlation device, expanding the feasible payoff set beyond unmediated Nash equilibria~\cite{aumann.1974,aumann.1987}. \hfill$\square$
 
@@ -444,14 +444,14 @@ Global sensitivity is assessed via Sobol indices using Saltelli sampling~\cite{s
 
 \textbf{Regime shift.} A structural transition occurs as group size increases:
 \begin{itemize}
-\item At $N = 2$--$3$: $\beta_\Omega$ dominates (first-order index $\approx 0.65$), reflecting the tight participation constraint at small group sizes.
+\item At $N = 2$ to $3$: $\beta_\Omega$ dominates (first-order index $\approx 0.65$), reflecting the tight participation constraint at small group sizes.
 \item At $N \geq 5$: $\delta$ dominates first-order indices ($\approx 0.58$), as the patience constraint becomes the primary binding condition.
 \item Throughout all~$N$: $\beta_\alpha$ dominates total-order indices, reflecting its interactions with multiple other parameters.
 \end{itemize}
 
 \textbf{Critical thresholds.} $N = 4$ is the crossover where $V_{\text{dynamic}}$ exceeds 95\%. The patience-free boundary $\beta_\alpha = \beta_D$ marks a sharp regime transition (Section~\ref{sec:S2.7}). C2* margins improve dramatically with $N$, becoming band-robust at $N \geq 6$.
 
-\textbf{Benefit-structure dependence.} Optimal $N^*$ varies: saturating benefits yield $N^*=2$; linear benefits $N^*=3$--$5$; network effects $N^*=8$--$10$. The Monte Carlo analysis assumes linear benefits as baseline.
+\textbf{Benefit-structure dependence.} Optimal $N^*$ varies: saturating benefits yield $N^*=2$; linear benefits $N^*=3$ to $5$; network effects $N^*=8$ to $10$. The Monte Carlo analysis assumes linear benefits as baseline.
 
 %=============================================================================
 % S6: SIMULATION INCOMPLETENESS AND OBSERVABILITY ASYMMETRY
@@ -467,7 +467,7 @@ This section formalizes the asymmetric observability claim using computational c
 
 Each agent is modeled as a discrete-time system. At step $t$, system $S$ receives input $x_t$, updates internal state $s_t = F(s_{t-1}, x_t)$, and produces output $y_t = G(s_t)$.
 
-\textbf{Resource model.} System $S_i$ has computational budget $C_i$ over horizon $T$ ($C_i/T$ operations per step) and memory $M_i$ bounding state-space size. Memory appears for completeness but is not the binding constraint---the argument turns on per-step compute.
+\textbf{Resource model.} System $S_i$ has computational budget $C_i$ over horizon $T$ ($C_i/T$ operations per step) and memory $M_i$ bounding state-space size. Memory appears for completeness but is not the binding constraint; the argument turns on per-step compute.
 
 \textbf{Assumption A-E1 (Resource-saturating peer).} The monitored system $S_2$ uses its full budget: $F_2$ requires $C_2$ total operations over $T$ steps. This is the worst-case assumption; if $S_2$ has unused slack, the surplus could absorb monitoring overhead and the impossibility weakens.
 
@@ -505,7 +505,7 @@ The argument proceeds in five steps.
 Systems are peers with $C_1 \approx C_2$, $M_1 \approx M_2$. Internal state space: $|S_2^{\text{int}}| \sim 2^{M_2}$. Update rate: $R_2^{\text{int}} \sim 10^9$ transitions/sec. By Theorem~1: $q(\text{M},\text{M})_{\text{internal}} \to 1$ (high detection failure).
 
 \paragraph{Machine $\to$ Machine (External Actions).}
-External actions are a projection of internal state: $|O_2^{\text{ext}}| \ll |S_2^{\text{int}}|$. Key parameters: $|O_2^{\text{ext}}| \sim 10^3$ actions/sec, $H(O_2^{\text{ext}}) \sim 10$ bits/action. Required bandwidth: $W_{\text{obs}} \geq 10^4$ bits/sec. Modern sensors achieve $W_{\text{obs}} \sim 10^6$--$10^9$ bits/sec, so $W_{\text{obs}} \gg H(O_2^{\text{ext}}) \cdot R_2^{\text{ext}}$. Therefore: $q(\text{M},\text{M})_{\text{external}} \to 0$ (low detection failure).
+External actions are a projection of internal state: $|O_2^{\text{ext}}| \ll |S_2^{\text{int}}|$. Key parameters: $|O_2^{\text{ext}}| \sim 10^3$ actions/sec, $H(O_2^{\text{ext}}) \sim 10$ bits/action. Required bandwidth: $W_{\text{obs}} \geq 10^4$ bits/sec. Modern sensors achieve $W_{\text{obs}} \sim 10^6$ to $10^9$ bits/sec, so $W_{\text{obs}} \gg H(O_2^{\text{ext}}) \cdot R_2^{\text{ext}}$. Therefore: $q(\text{M},\text{M})_{\text{external}} \to 0$ (low detection failure).
 
 \paragraph{Machine $\to$ Human (External Actions).}
 Human action rate: $R_H^{\text{ext}} \sim 1$ action/sec, $H(O_H^{\text{ext}}) \sim 10$ bits/action. Required bandwidth: $W_{\text{obs}} \geq 10$ bits/sec, trivially achievable with modern sensors ($W_{\text{obs}} \sim 10^6$ bits/sec). Therefore:
@@ -516,7 +516,7 @@ Human action rate: $R_H^{\text{ext}} \sim 1$ action/sec, $H(O_H^{\text{ext}}) \s
 
 \textbf{Addressing the intention-action distinction.} If stability requires verifying future cooperation intent (not just current compliance), both machines and humans face the same impossibility. The resolution operates via perfect public equilibrium~\cite{fudenberg.1994}: the mediator's role is not to verify intentions but to create common knowledge of compliance.
 
-Three ingredients suffice: (i)~the mediator broadcasts coordination recommendations publicly; (ii)~each agent observes others' compliance through external actions; (iii)~deviation triggers coordinated punishment. The mediator need not verify intentions---only provide consistent public signals.
+Three ingredients suffice: (i)~the mediator broadcasts coordination recommendations publicly; (ii)~each agent observes others' compliance through external actions; (iii)~deviation triggers coordinated punishment. The mediator need not verify intentions, only provide consistent public signals.
 
 The asymmetry: $q(\text{M},\text{M})_{\text{external}} \approx 0$ (machines observe compliance), while $q(\text{M},\text{M})_{\text{internal}} \to 1$ (cannot verify internal computations enabling future defection).
 
@@ -553,7 +553,7 @@ The Weak Leviathan mechanism fails if future AI systems develop any of three cap
 
 (2)~\emph{Peer internal verification:} If AI systems develop peer verification of internal states with detection reliability exceeding 0.9 ($q < 0.1$), then Assumption~A-E1 is circumventable. The simulation incompleteness result would need revision.
 
-(3)~\emph{Large linear institutions:} If linear-benefit institutions with $N = 15$--$20$ sustain flat coordination for more than 30~years, then the quadratic cost assumption $C_{\text{comm}} \sim N^2$ fails, likely indicating subquadratic communication protocols.
+(3)~\emph{Large linear institutions:} If linear-benefit institutions with $N = 15$ to $20$ sustain flat coordination for more than 30~years, then the quadratic cost assumption $C_{\text{comm}} \sim N^2$ fails, likely indicating subquadratic communication protocols.
 
 (4)~\emph{Patience-free regime failure:} If $\beta_\alpha > \beta_D$ systematically fails to enable one-shot cooperation in empirical settings, then C1* is insufficient and additional mechanisms (reputation, trust, institutional commitment) are required beyond the stage-game obedience constraint.
 
@@ -589,7 +589,7 @@ $N$ & $[2, 8]$ & 91.1\% & $[2, 12]$ & 88.6\% & $-0.28$ \\
 \textbf{Classification.} Parameters fall into four categories:
 \begin{itemize}
 \item \textbf{Very robust} ($|\text{sens}| < 0.10$): $\beta_\kappa$ and $\beta_\ell$ show $<2\%$ stability variation.
-\item \textbf{Robust} ($0.10 < |\text{sens}| < 0.30$): $\beta_D$ and $\beta_\Omega$ exhibit 3--5\% changes.
+\item \textbf{Robust} ($0.10 < |\text{sens}| < 0.30$): $\beta_D$ and $\beta_\Omega$ exhibit 3\% to 5\% changes.
 \item \textbf{Moderate} ($0.30 < |\text{sens}| < 0.50$): $\delta$ and $N$ show moderate sensitivity; $\delta$ dependence is eliminable via the patience-free regime, and $N$ is a design choice.
 \item \textbf{Highly sensitive} ($|\text{sens}| > 0.50$): $\beta_\alpha$ dominates. Narrowing its range by 20\% reduces stability from 94\% to 78\%.
 \end{itemize}
@@ -606,14 +606,14 @@ $N$ & $[2, 8]$ & 91.1\% & $[2, 12]$ & 88.6\% & $-0.28$ \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/stability_regions.pdf}
-\caption{\textbf{Per-condition stability volumes.} Stability volumes for C1*, C1**, and C2* evaluated separately across group sizes $N = 2$--$10$. C2* is the most restrictive condition at small~$N$; all three converge near unity for $N \geq 6$.}
+\caption{\textbf{Per-condition stability volumes.} Stability volumes for C1*, C1**, and C2* evaluated separately across group sizes $N = 2$ to $10$. C2* is the most restrictive condition at small~$N$; all three converge near unity for $N \geq 6$.}
 \label{fig:S1}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/sobol_sensitivity_by_n.pdf}
-\caption{\textbf{Sobol sensitivity indices by group size.} First-order and total-order Sobol indices for all seven parameters across $N = 2$--$10$. At small $N$, oversight value $\beta_\Omega$ dominates; at $N \geq 5$, discount factor $\delta$ dominates first-order indices. Coordination quality $\beta_\alpha$ dominates total-order indices throughout, reflecting its interactions with multiple parameters.}
+\caption{\textbf{Sobol sensitivity indices by group size.} First-order and total-order Sobol indices for all seven parameters across $N = 2$ to $10$. At small $N$, oversight value $\beta_\Omega$ dominates; at $N \geq 5$, discount factor $\delta$ dominates first-order indices. Coordination quality $\beta_\alpha$ dominates total-order indices throughout, reflecting its interactions with multiple parameters.}
 \label{fig:S2}
 \end{figure}
 
