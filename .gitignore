@@ -27,3 +27,5 @@ old/
 _former_submissions/
 
 # Compiled PDFs (main.pdf and si.pdf) are committed for this submission.
+*.bcf
+*.run.xml

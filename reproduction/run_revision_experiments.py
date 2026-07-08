@@ -49,6 +49,9 @@ def _prior_markdown(prior: PriorSpec) -> str:
         f"| N | [{ranges.n_agents[0]}, {ranges.n_agents[1]}] | uniform | sampled as discrete-uniform over integers (rounded after sampling on [{ranges.n_agents[0]-0.5}, {ranges.n_agents[1]+0.5}]) |"
     )
     lines.append(f"| δ | [{prior.delta_range[0]}, {prior.delta_range[1]}] | uniform | discount factor prior |")
+    lines.append(
+        f"| q | [{ranges.q_detect[0]}, {ranges.q_detect[1]}] | {family_for('q_detect')} | detection-failure probability (external-action monitoring) |"
+    )
     lines.append("")
     lines.append("Uniform priors are the maximum-entropy choice given bounds; log-uniform priors stress-test order-of-magnitude uncertainty.")
     return "\n".join(lines) + "\n"
@@ -208,6 +211,7 @@ def main() -> None:
                     beta_Omega=ranges.beta_Omega,
                     beta_ell=ranges.beta_ell,
                     n_agents=(n_val, n_val),
+                    q_detect=ranges.q_detect,
                 )
                 prior_n = PriorSpec(
                     name=f"{prior.name}_N{n_val}",
