@@ -30,6 +30,14 @@
 \usepackage{xpatch}
 \xpatchbibmacro{date+extradate}{\newblock\setunit*{.\space}}{\newblock\setunit*{\addperiod\space}}{}{}
 
+% Suppress the "JAIR Associate Editor:" title-page line while no AE is assigned.
+\makeatletter
+\xpatchcmd{\@mkbibcitation}
+  {\par\medskip\small\noindent{\bfseries JAIR Associate Editor:} \@JAIRAE}
+  {\ifx\@JAIRAE\@empty\else\par\medskip\small\noindent{\bfseries JAIR Associate Editor:} \@JAIRAE\fi}
+  {}{\ClassWarning{jair}{AE-line patch did not apply}}
+\makeatother
+
 \addbibresource{ref.bib}
 
 %% ---------------------------------------------------------------------------
