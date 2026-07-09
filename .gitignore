@@ -31,3 +31,5 @@ _former_submissions/
 *.run.xml
 *.cut
 jair/submission_package/
+push_overleaf.sh
+update_repos.sh
