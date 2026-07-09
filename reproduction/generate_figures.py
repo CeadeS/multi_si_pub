@@ -40,7 +40,7 @@ def main() -> None:
         default=os.path.join(
             script_dir,
             "documentation",
-            "revision_experiments_final",
+            "revision_experiments_jair",
             "RESULTS.json",
         ),
         help="Path to revision experiments results JSON",

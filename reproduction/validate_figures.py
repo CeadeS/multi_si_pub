@@ -17,7 +17,7 @@ from repro.cost_model import default_benefit_params, default_cost_params, net_va
 
 def _load_results() -> dict:
     doc_dir = Path(__file__).resolve().parent / "documentation"
-    for run_name in ("revision_experiments_jair", "revision_experiments_final"):
+    for run_name in ("revision_experiments_jair",):
         results_path = doc_dir / run_name / "RESULTS.json"
         if results_path.exists():
             return json.loads(results_path.read_text(encoding="utf-8"))
