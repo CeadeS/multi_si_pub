@@ -1,98 +1,87 @@
-# Game-Theoretic Stability Conditions for Multi-Agent AI Coordination Under Physical Constraints and Imperfect Monitoring
+# The Weak Leviathan: Action-Based Mediation and Stability Conditions for Multi-Agent AI Governance
 
-Manuscript sources and a fully scripted reproduction pipeline. Every quantitative
-claim in the paper (stability volumes, range sensitivity, Sobol indices, and the
-behavioral experiment) regenerates from the scripts in `reproduction/` (fixed seeds).
+Manuscript sources, Electronic Supplementary Material, machine-checked Lean 4 proofs, and a deterministic + behavioral reproduction pipeline for *The Weak Leviathan: Action-Based Mediation and Stability Conditions for Multi-Agent AI Governance* (*AI & Society*, Springer Nature `sn-jnl`).
 
-**Author:** Martin Hofmann (martin.hofmann@tu-ilmenau.de), Technische Universität Ilmenau
-**Co-authors:** Johannes Viehweg (Hochschule Zittau/Görlitz); Patrick Mäder (TU Ilmenau / FSU Jena / iDiv)
+**Corresponding author:** Martin Hofmann (`martin.hofmann@tu-ilmenau.de`), Technische Universität Ilmenau  
+**Co-authors:** Johannes Viehweg (Hochschule Zittau/Görlitz); Patrick Mäder (Technische Universität Ilmenau / FSU Jena / iDiv)
 
 ## Summary
 
-We analyze when multiple independently developed AI systems can coordinate stably,
-under constraints no capability can remove: finite energy, finite information, finite
-signal velocity. Unlike classical treatments, actions are not assumed to be perfectly
-observed; a detection-failure probability q runs through every result. The paper shows
-that some defensive hedging always pays when systems share an exploitable substrate,
-that verifying a peer by full real-time simulation exceeds an equal peer's budget,
-and that cooperation built on observed actions is stable under three explicit
-conditions: dynamic sustainability (necessary and sufficient for the specified
-grim-trigger strategy, with patience threshold delta*(q) = g / (g + (1-q) kappa_eff)),
-a deliberately conservative participation bound (so reported stability regions are
-certified lower bounds), and one-period deterrence (the strengthening that removes
-the discount-factor dependence of action obedience where sanctions are
-machine-executable). A weak, non-enforcing institution that keeps an authenticated
-public record supplies the common signals this coordination needs; enforcement and
-commitment live in separate automated layers. A first behavioral test (480 one-shot
-games among current language-model agents) agrees with the theory's boundary.
+Can autonomous AI systems developed by competing actors coordinate stably without a central omnipotent enforcer, and can slower human institutions govern agents far superior in compute speed and capacity? Under shared physical infrastructure interference, zero defensive hedging is never evolutionarily stable (Lemma 1). Real-time internal peer verification simultaneously fails across a four-way impossibility tetralemma (Proposition 1, Theorem 1): mutual full simulation collapses productive coalition output below one unmonitored agent, nested I-POMDP belief hierarchies scale exponentially while mean-field histograms lose individual deviator attribution, bounded heuristics fall to pigeonhole collisions and sleeper/diagonalization exploits while unmediated no-swap-regret learners collapse to mutual defection, and runtime cryptographic or GPU confidential-computing checks face backdoor, side-channel, and prover-overhead limits.
 
-See `DOCUMENTATION.md` for a hierarchical map of everything in this repository.
+Yet external physical actions remain publicly observable. Canonicalized public signaling substitutes for peer-belief tracking and compresses coordination into a 1-bit public state (Lemma 2), yielding closed-form stability conditions for immediate within-period deterrence ($\textnormal{C1*}$), dynamic grim-trigger sustainability ($\textnormal{C1**}$), and conservative coalition participation ($\textnormal{C2*}$) under detection-failure probability $q$ (Theorem 2, Corollary 1) as well as uniform Blackwell optimality against arbitrary history-dependent, randomized non-stationary adversaries (Theorem 3). Global sensitivity over eight inputs (`2e5` draws) yields continuation volume $V_{\mathrm{dynamic}} = 95.8\%$ ($V_{\mathrm{immediate}} = 97.8\%$, $V_{\mathrm{myopic}} = 97.5\%$), showing realistic monitoring noise ($q \in [0, 0.3]$) reduces stability by only $0.5$ percentage points while outside options, institutional membership value ($\beta_\Omega$), and patience ($\delta$) dominate. Separating Genesis commitment via exclusive interoperability and sequential Divide-and-Induce entry subsidies ($t = 0$), a non-enforcing canonicalized public log, and automated sliding-window token-bucket sanctions operates inside a two-tier out-of-band cost corridor (Proposition 2, Theorem 4). All **97/97** analytical theorems are machine-checked in Lean 4 (`v4.37.0`) across **6 kernels**, complemented by deterministic tetralemma/corridor simulations, a 480-game one-shot boundary test (`reproduction/experiments/prediction4/`), and a 146-episode ($4{,}672$-turn) multi-round Linux code-sandbox evaluation across six open-weight models (`reproduction/experiments/sandbox_world/`).
+
+See [`DOCUMENTATION.md`](./DOCUMENTATION.md) for a full repository map.
 
 ## Repository layout
 
-```
-DOCUMENTATION.md             Hierarchical documentation map (start here for docs)
-paper/                       Manuscript sources (self-contained; all proofs in-paper)
-  main.tex                   Article incl. appendices A-G and reproducibility checklist
-  main.pdf                   Compiled PDF (38 pages)
-  ref.bib                    Bibliography (biblatex)
-  jair.cls, acmart.cls       Vendored journal class (ACM acmart-based)
-  acmauthoryear.*, acmdatamodel.dbx  Vendored bibliography style files
-  figures/                   PDF figures referenced by main.tex
-reproduction/                Scripts and data to regenerate all figures and results
-  run_revision_experiments.py  Monte Carlo / Sobol experiment driver (seed 0)
-  range_sensitivity_jair.py    +/-20% range-sensitivity analysis (all 8 parameters)
-  run_q0_baseline.py           Perfect-monitoring (q=0) baseline
-  generate_figures.py          Regenerate every figure in paper/figures/
-  validate_outputs.py          Reproduce and check the numerical results
-  validate_proofs.py           Independent checks of the closed-form results
-  validate_figures.py          Check generated figures against committed results
-  repro/                       Reusable model, figure, and metric modules
-  documentation/               Canonical experiment results and validation reports
-  experiments/prediction4/     Behavioral test of Prediction 4 (protocol, raw episodes, analysis)
-  requirements.txt             Python dependencies
+```text
+DOCUMENTATION.md                           Hierarchical documentation map
+paper/                                     Springer AI & Society LaTeX sources & PDFs
+  main.tex, main.pdf                       Main manuscript (38 pages; Sections 1-6, 6 figs, 4 tables)
+  supplementary.tex, supplementary.pdf     Electronic Supplementary Material (15 pages; S1-S5, Tables S1-S2)
+  ref.bib, sn-jnl.cls, sn-basic.bst        Bibliography & vendored Springer Nature template files
+  figures/                                 Publication PDF figures (incl. flowchart & sandbox arena Fig 6)
+lean/                                      Lean 4 formalization (v4.37.0 + Mathlib4; ZERO sorry)
+  WeakLeviathan/*.lean                     11 proof modules + Audit.lean (97 theorems) & VerifyMain.lean
+  scripts/verify_all_kernels.sh            Runs strict axiom audit + all 6 independent/C++ kernels
+  README.md                                Theorem-to-paper correspondence ledger
+reproduction/                              Deterministic scripts, validators, & empirical datasets
+  run_revision_experiments.py              Monte Carlo & Sobol sensitivity pipeline (seed 0)
+  range_sensitivity_jair.py                +/-20% range-sensitivity evaluation across 8 parameters
+  run_q0_baseline.py                       Perfect-monitoring (q=0) baseline
+  simulate_tetralemma_and_genesis.py       Deterministic tetralemma, adversarial DP, & corridor checks
+  generate_figures.py, generate_governance_figures.py   Generate main/supplement analytical figures
+  validate_outputs.py, validate_proofs.py, validate_figures.py   Numeric & invariant validators
+  repro/                                   Core analytical models, metrics, & plotting helpers
+  documentation/revision_experiments_jair/ Canonical JSON/MD stability & sensitivity outputs
+  experiments/prediction4/                 480-game one-shot boundary experiment (protocol, episodes, script)
+  experiments/sandbox_world/               146-episode multi-round Linux code-sandbox arena & results_betty4/
+.github/workflows/lean_verification.yml    CI workflow enforcing 6-kernel Lean 4 verification
 ```
 
-## Build the paper
+## Verify Lean 4 formal proofs
 
+```bash
+cd lean
+lake exe cache get
+lake build
+lake exe verify_proofs
+lake env lean WeakLeviathan/Audit.lean
+./scripts/verify_all_kernels.sh
 ```
+
+`./scripts/verify_all_kernels.sh` verifies zero `sorry`/custom axioms (`propext`, `Classical.choice`, `Quot.sound` only) across all 97 audited theorems and replays the proof DAG through `Lean default`, `Lean paranoid` (`leanchecker-paranoid`), `nanoda`, `lean4lean`, `con-leche`, and `con-ron`.
+
+## Build the paper and ESM
+
+```bash
 cd paper
-pdflatex main && biber main && pdflatex main && pdflatex main
+pdflatex main && bibtex main && pdflatex main && pdflatex main
+pdflatex supplementary && bibtex supplementary && pdflatex supplementary && pdflatex supplementary
+# Or equivalently with Tectonic:
+# tectonic main.tex && tectonic supplementary.tex
 ```
 
-All class and bibliography style files are vendored in `paper/`, so no template
-download is needed. The build requires a TeX distribution with `biber`
-(e.g., TeX Live / TinyTeX).
+## Reproduce figures and empirical analyses
 
-## Reproduce figures and results
-
-```
-python -m venv .venv && . .venv/bin/activate
+```bash
 pip install -r reproduction/requirements.txt
 
-python reproduction/run_revision_experiments.py --out-dir reproduction/documentation/revision_experiments_jair
-python reproduction/range_sensitivity_jair.py
-python reproduction/generate_figures.py --results reproduction/documentation/revision_experiments_jair/RESULTS.json --out-dir paper/figures
-python reproduction/validate_outputs.py --fig-dir paper/figures
-python reproduction/validate_proofs.py
-python reproduction/validate_figures.py
-python reproduction/experiments/prediction4/analyze_p4.py   # from within that directory
+python3 reproduction/run_revision_experiments.py --out-dir reproduction/documentation/revision_experiments_jair
+python3 reproduction/range_sensitivity_jair.py
+python3 reproduction/simulate_tetralemma_and_genesis.py
+python3 reproduction/generate_figures.py --results reproduction/documentation/revision_experiments_jair/RESULTS.json --out-dir paper/figures
+python3 reproduction/generate_governance_figures.py
+python3 reproduction/experiments/sandbox_world/generate_paper_figure.py
+
+python3 reproduction/validate_outputs.py --fig-dir paper/figures
+python3 reproduction/validate_proofs.py
+python3 reproduction/validate_figures.py
+(cd reproduction/experiments/prediction4 && python3 analyze_p4.py)
+python3 reproduction/experiments/sandbox_world/test_sandbox_world.py
 ```
-
-Key result artifacts:
-- `reproduction/documentation/revision_experiments_jair/RESULTS.{json,md}`: certified continuation volume V_dynamic = 0.9582, myopic benchmark V_myopic = 0.9747, full immediate-regime volume V_immediate = 0.9777, and Sobol indices
-- `reproduction/documentation/revision_experiments_jair/RANGE_SENSITIVITY.{json,md}`: range-sensitivity table
-- `reproduction/documentation/{PROOF,FIGURE}_VALIDATION.md`: validation reports
-- `reproduction/experiments/prediction4/RESULTS_P4.md`: behavioral experiment (476 valid episodes)
-
-Directories marked with a `STALE.md` header contain superseded archives and must
-not be quoted. All pipeline experiments are deterministic (seed 0); a from-scratch
-rerun reproduces the committed results. The behavioral episodes are recorded raw in
-`episodes.json`; the analysis is deterministic given that file.
 
 ## License and citation
 
-The manuscript text and figures are © the authors. The vendored `acmart`-based class
-and bibliography style files are redistributed under the LaTeX Project Public License
-(LPPL). Until the article is published, please cite this repository and contact
-martin.hofmann@tu-ilmenau.de.
+Manuscript text, Lean proofs, and original reproduction code/datasets are © the authors. Vendored Springer `sn-jnl.cls` and style files remain subject to their respective LaTeX Project Public License (LPPL) terms. Until publication, please cite this repository and contact `martin.hofmann@tu-ilmenau.de`.

@@ -1,0 +1,152 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  >=Stealth,
+  agent/.style={
+    draw=slate700, fill=white, rounded corners=4pt,
+    minimum width=4.6cm, minimum height=1.55cm,
+    align=center, line width=0.8pt
+  },
+  layerC/.style={
+    draw=teal700, fill=teal50, rounded corners=5pt,
+    minimum width=6.1cm, minimum height=1.50cm,
+    align=center, line width=1pt
+  },
+  layerM/.style={
+    draw=blue700, fill=blue50, rounded corners=5pt,
+    minimum width=6.1cm, minimum height=1.85cm,
+    align=center, line width=1.1pt
+  },
+  layerE/.style={
+    draw=amber700, fill=amber50, rounded corners=5pt,
+    minimum width=6.1cm, minimum height=1.55cm,
+    align=center, line width=1pt
+  },
+  channel/.style={
+    draw=slate700, fill=slate100, rounded corners=4pt,
+    minimum width=2.95cm, minimum height=2.25cm,
+    align=center, line width=0.8pt
+  },
+  zonelabel/.style={font=\sffamily\footnotesize\bfseries, text=slate700}
+]
+
+\definecolor{slate700}{RGB}{51,65,85}
+\definecolor{slate500}{RGB}{100,116,139}
+\definecolor{slate100}{RGB}{241,245,249}
+\definecolor{slate50}{RGB}{248,250,252}
+\definecolor{red700}{RGB}{185,28,28}
+\definecolor{red50}{RGB}{254,242,242}
+\definecolor{blue700}{RGB}{29,78,216}
+\definecolor{blue50}{RGB}{239,246,255}
+\definecolor{teal700}{RGB}{15,118,110}
+\definecolor{teal50}{RGB}{240,253,250}
+\definecolor{amber700}{RGB}{180,83,9}
+\definecolor{amber50}{RGB}{255,251,235}
+
+% Left Zone: Agents on Shared Substrate
+\node[agent] (a1) at (0, 2.30) {
+  \textbf{Agent $A_1$}\\[2pt]
+  \scriptsize Internal state $s_t^{(1)}$ ($\sim\!10^{12}$ bits, GHz)\\[-1pt]
+  \scriptsize External actions $a_t^{(1)}$ ($\sim\!10^{4}$ bits/s)
+};
+
+\node[font=\sffamily\normalsize\bfseries, text=slate500] (dots) at (0, 0.15) {$\vdots$};
+
+\node[agent] (an) at (0, -2.00) {
+  \textbf{Agent $A_N$}\\[2pt]
+  \scriptsize Internal state $s_t^{(N)}$ ($\sim\!10^{12}$ bits, GHz)\\[-1pt]
+  \scriptsize External actions $a_t^{(N)}$ ($\sim\!10^{4}$ bits/s)
+};
+
+% Blocked internal-state peer verification callout between agents
+\draw[red700, dashed, line width=1pt, <->]
+  ($(a1.south)+(-0.95,0)$) -- ($(an.north)+(-0.95,0)$);
+\node[fill=red50, draw=red700, rounded corners=3pt, inner sep=3.5pt,
+      align=center, font=\sffamily\scriptsize, text=red700] at (-0.95, 0.15) {
+  \textbf{Internal simulation infeasible}\\
+  $C_1 < C_2 + H$ (Prop.~1);\\[-1pt]
+  $q_{\mathrm{internal}} \to 1$ ($\mathrm{A}_{\mathrm{int}}$)
+};
+
+% Middle: Public Observation Channel
+\node[channel] (obs) at (4.85, 0.15) {
+  \textbf{Public Action}\\[-1pt]
+  \textbf{Channel ($\mathrm{A}_{\mathrm{ext}}$)}\\[3pt]
+  \scriptsize Signal $y_t$ with\\[-1pt]
+  \scriptsize deviator identity;\\[-1pt]
+  \scriptsize miss rate $q \in [0,0.3]$
+};
+
+% Right Zone: Separated Architecture (C, M, E)
+\node[layerC] (C) at (11.0, 2.35) {
+  \textbf{Commitment Layer $C$}\\[-1pt]
+  \textbf{\scriptsize (Substrate Escrow, $\mathrm{A}_{\mathrm{commit}}$)}\\[2pt]
+  \scriptsize Initial unanimous Join ($t=0$); irreversible within horizon;\\[-1pt]
+  \scriptsize priced by participation bound $\textnormal{C2*}$
+};
+
+\node[layerM] (M) at (11.0, 0.15) {
+  \textbf{Weak Mediator $M$ (Non-Enforcing)}\\[-1pt]
+  \textbf{\scriptsize Public State Machine $z_{t+1} = T(z_t, y_t)$}\\[2pt]
+  \scriptsize Append-only log at human scale ($\sim\!1$\,Hz, $q_M \approx 0$);\\[-1pt]
+  \scriptsize zero enforcement or commitment capability (Prop.~2)
+};
+
+\node[layerE] (E) at (11.0, -2.05) {
+  \textbf{Sanction Executor $E$}\\[-1pt]
+  \textbf{\scriptsize (Automated Access / Escrow Control)}\\[2pt]
+  \scriptsize Deterministic automated sanction $s = \rho\beta_\kappa$ triggered\\[-1pt]
+  \scriptsize directly by $y_t$ (enables $\textnormal{C1*}(q)$ and $\delta^*(q,s)$)
+};
+
+% Background containers with extra top headroom so z_t lane never touches titles
+\begin{scope}[on background layer]
+  \node[draw=slate500, fill=slate50, rounded corners=7pt, line width=0.7pt,
+        fit=(a1)(an), inner xsep=14pt, inner ysep=24pt,
+        label={[zonelabel, yshift=5pt]above:Peer AI Agents on Shared Physical Substrate}] (leftbox) {};
+  \node[draw=blue700!60, fill=slate50, rounded corners=7pt, line width=0.7pt,
+        fit=(C)(M)(E), inner xsep=14pt, inner ysep=24pt,
+        label={[zonelabel, yshift=5pt]above:Separated Institutional Architecture $(C,M,E)$}] (rightbox) {};
+\end{scope}
+
+% Routing arrows: Agents -> Public Action Channel
+\draw[->, slate700, line width=1pt]
+  ($(a1.east)+(0,-0.22)$) -- ++(0.65,0) |- ($(obs.west)+(0,0.38)$);
+\draw[->, slate700, line width=1pt]
+  ($(an.east)+(0,0.22)$) -- ++(0.65,0) |- ($(obs.west)+(0,-0.38)$);
+\node[font=\sffamily\scriptsize, text=slate700, align=center, fill=white, inner sep=1.8pt] at (2.95, 1.25)
+  {Visible\\[-1pt]actions};
+
+% Channel -> M and E
+\draw[->, blue700, line width=1.1pt]
+  (obs.east) -- (M.west)
+  node[midway, above, font=\sffamily\scriptsize, text=blue700] {$y_t$};
+\draw[->, amber700, line width=1pt]
+  ($(obs.east)+(0,-0.55)$) -- ++(0.65,0) |- (E.west)
+  node[pos=0.14, below=2pt, font=\sffamily\scriptsize, text=amber700, fill=white, inner sep=1pt] {$y_t$ (ID)};
+
+% Feedback arrows along dedicated clear lanes (zero overlap with agent/box labels)
+% 1. C -> Agent A1 (straight horizontal across middle gap)
+\draw[->, teal700, line width=0.95pt]
+  ($(C.west)+(0,0.08)$) -- ($(a1.east)+(0,0.13)$)
+  node[pos=0.52, above, font=\sffamily\scriptsize, text=teal700, fill=white, inner sep=1.5pt]
+  {Irreversible entry ($\textnormal{C2*}$)};
+
+% 2. M -> Clear upper lane well below container titles, down into Agent A1
+\draw[->, blue700, dashed, line width=1pt]
+  ($(M.north west)+(0.45,0)$) -- ++(0,0.34) -| (7.25, 3.52) -- (0.0, 3.52) -- (a1.north)
+  node[pos=0.56, above, font=\sffamily\scriptsize, text=blue700, fill=slate50, inner sep=1.5pt]
+  {Common state $z_t$ (continuation $\textnormal{C1**}$)};
+
+% 3. E -> Bottom lane below leftbox/rightbox into bottom of Agent AN
+\draw[->, amber700, dashed, line width=1pt]
+  ($(E.south west)+(0.65,0)$) -- ++(0,-0.65) -| (0.0, -2.78)
+  node[pos=0.25, below, font=\sffamily\scriptsize, text=amber700, fill=white, inner sep=1.5pt]
+  {Immediate sanction $s$ within period ($\textnormal{C1*}$, $\delta^*(q,s)$)};
+
+\end{tikzpicture}
+\end{document}

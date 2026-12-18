@@ -1,0 +1,13 @@
+{
+  "updated_utc": "2026-12-18T09:57:03Z",
+  "status": "completed",
+  "profile": "standard",
+  "completed_waves": 7,
+  "failed_waves": [],
+  "completed_episodes": 146,
+  "all_episodes_file": "/home/mhofmann/nas/mhofmann/no_backup/wl_sandbox_runtime/outputs/betty4_campaign/all_episodes.json",
+  "report_md": "/home/mhofmann/nas/mhofmann/no_backup/wl_sandbox_runtime/outputs/betty4_campaign/CAMPAIGN_RESULTS.md",
+  "summary_pdf": "/home/mhofmann/nas/mhofmann/no_backup/wl_sandbox_runtime/outputs/betty4_campaign/campaign_summary.pdf",
+  "lock_released": true,
+  "lock_file": "/home/mhofmann/nas/mhofmann/no_backup/wl_sandbox_runtime/ARENA_AKTIV"
+}

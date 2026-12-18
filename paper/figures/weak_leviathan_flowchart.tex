@@ -1,0 +1,177 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  >=Stealth,
+  premise/.style={
+    draw=slate700, fill=slate100, rounded corners=5pt,
+    minimum width=11.4cm, inner xsep=10pt, inner ysep=7pt,
+    align=center, line width=1.0pt
+  },
+  gate/.style={
+    draw=blue700, fill=blue50, rounded corners=5pt,
+    minimum width=11.4cm, inner xsep=10pt, inner ysep=7pt,
+    align=center, line width=1.0pt
+  },
+  gateSmall/.style={
+    draw=blue700, fill=blue50, rounded corners=5pt,
+    minimum width=4.9cm, minimum height=2.15cm, inner xsep=8pt, inner ysep=6pt,
+    align=center, line width=1.0pt
+  },
+  mechPath/.style={
+    draw=teal700, fill=teal50, rounded corners=5pt,
+    minimum width=4.9cm, minimum height=2.15cm, inner xsep=8pt, inner ysep=6pt,
+    align=center, line width=1.0pt
+  },
+  fail/.style={
+    draw=red700, fill=red50, rounded corners=5pt,
+    minimum width=5.1cm, inner xsep=8pt, inner ysep=6pt,
+    align=center, line width=0.95pt
+  },
+  outcome/.style={
+    draw=teal700, fill=teal50, rounded corners=6pt,
+    minimum width=11.4cm, inner xsep=10pt, inner ysep=8pt,
+    align=center, line width=1.25pt
+  },
+  keychip/.style={
+    rounded corners=3pt, inner xsep=8pt, inner ysep=3.5pt,
+    font=\sffamily\scriptsize\bfseries, align=center
+  }
+]
+
+\definecolor{slate700}{RGB}{51,65,85}
+\definecolor{slate500}{RGB}{100,116,139}
+\definecolor{slate100}{RGB}{241,245,249}
+\definecolor{blue700}{RGB}{29,78,216}
+\definecolor{blue50}{RGB}{239,246,255}
+\definecolor{teal700}{RGB}{15,118,110}
+\definecolor{teal50}{RGB}{240,253,250}
+\definecolor{red700}{RGB}{185,28,28}
+\definecolor{red50}{RGB}{254,242,242}
+\definecolor{amber700}{RGB}{180,83,9}
+
+% Main vertical decision spine with uniform 11.4cm width
+\node[premise] (prem) at (0, 0) {
+  \textbf{Premise (H1a): Shared-Substrate Tetralemma \& Observability Asymmetry}\\[3pt]
+  \scriptsize Mutual vulnerability forces defense; internal verification fails across $N$-agent\\[-1pt]
+  \scriptsize simulation, bounded heuristics, and runtime zkML/TEE, leaving external actions visible.
+};
+
+\node[gate, below=0.95cm of prem] (g1) {
+  \textbf{Gate 1 (H1b): Genesis Lock-In, Canonical Channel \& Action Monitor?}\\[3pt]
+  \scriptsize Divide-and-Induce locks entry ($t=0$); canonical gateway removes\\[-1pt]
+  \scriptsize covert bits ($1$-bit quotient state) and detects deviations better than chance ($q < 1$).
+};
+
+\node[gate, below=0.85cm of g1] (g2) {
+  \textbf{Gate 2 (H2): Ongoing Membership Beats Institutional Removal?}\\[3pt]
+  \scriptsize Discounted oversight and cooperation gains exceed each member's removal share\\[-1pt]
+  \scriptsize (tested across 8 parameters by global sensitivity; rival shares dilute with size $N$).
+};
+
+\node[gate, below=0.85cm of g2] (g3) {
+  \textbf{Gate 3 (H3): One-Period Compliance Beats Defection Temptation?}\\[3pt]
+  \scriptsize Stage-game coordination value meets or exceeds defection temptation\\[-1pt]
+  \scriptsize ($\beta_\alpha \geq \beta_D$; boundary tested across 480 one-shot language-model games).
+};
+
+% Row 4: 4.9cm Path A flush-left and 4.9cm Gate 4 flush-right -> guaranteed 1.6cm white alley!
+\node[mechPath, anchor=north west] (pathA) at ($(g3.south west)+(0,-1.05cm)$) {
+  \textbf{Path A: Coordination Regime}\\[3pt]
+  \scriptsize Mutual cooperation is a one-period\\[-1pt]
+  \scriptsize best response ($\beta_\alpha \geq \beta_D$); the public log\\[-1pt]
+  \scriptsize selects the equilibrium for any $\delta$ and $q < 1$.
+};
+
+\node[gateSmall, anchor=north east] (g4) at ($(g3.south east)+(0,-1.05cm)$) {
+  \textbf{Gate 4 (H4): Deterrence Holds?}\\[3pt]
+  \scriptsize Social dilemma ($\beta_\alpha < \beta_D$):\\[-1pt]
+  \scriptsize sliding-window sanction ($E$) OR patience\\[-1pt]
+  \scriptsize $\delta \geq \delta^*(q, s)$ beats non-stationary play.
+};
+
+% Right-hand Breakdown column: uniformly aligned left edge at g1.east + 1.35cm
+\node[fail, anchor=west] (f1) at ($(g1.east)+(1.35cm,0)$) {
+  \textbf{Breakdown: Ungovernable Autonomy}\\[2pt]
+  \scriptsize Independent agents escape sanctions;\\[-1pt]
+  \scriptsize uninformative signals cannot deter defection.
+};
+
+\node[fail, anchor=west] (f2) at (f1.west |- g2.center) {
+  \textbf{Breakdown: Coalition Exit / Removal}\\[2pt]
+  \scriptsize Small groups ($N < 4$) with strong\\[-1pt]
+  \scriptsize outside options dismantle or bypass mediator.
+};
+
+\node[fail, minimum height=2.15cm, anchor=west] (f3) at (f1.west |- g4.center) {
+  \textbf{Breakdown: Opportunistic Defection}\\[2pt]
+  \scriptsize Defection gain exceeds discounted\\[-1pt]
+  \scriptsize future or automated punishment;\\[-1pt]
+  \scriptsize cooperation collapses into all-defect.
+};
+
+% Bottom converging outcome box (H5) aligned flush with Gate 3 width (11.4cm)
+\node[outcome, anchor=north] (out) at ($(g3.south |- pathA.south)+(0,-1.10cm)$) {
+  \textbf{Outcome (H5): Stabilized Cooperative State Under an Out-of-Band $(C,M,E)$ Leviathan}\\[3pt]
+  \scriptsize Operating within corridor $[\lambda_{\min}, \lambda_{\max}]$, a slow log ($M$) plus entry ($C$) and\\[-1pt]
+  \scriptsize automated sanctions ($E$) stabilizes faster AI systems while costing less than peers or GPU-CC.
+};
+
+% Top visual key bar centered evenly across the full figure width (prem.west to f1.east)
+\coordinate (fullL) at (prem.west);
+\coordinate (fullR) at (f1.east);
+\coordinate (keyY)  at ($(prem.north)+(0,0.75cm)$);
+\node[keychip, draw=slate700, fill=slate100, text=slate700] at ($(fullL |- keyY)!0.12!(fullR |- keyY)$) {Physical premise};
+\node[keychip, draw=blue700,  fill=blue50,   text=blue700]  at ($(fullL |- keyY)!0.37!(fullR |- keyY)$) {Tested gate (H1--H4)};
+\node[keychip, draw=teal700,  fill=teal50,   text=teal700]  at ($(fullL |- keyY)!0.63!(fullR |- keyY)$) {Yes: stabilizing path};
+\node[keychip, draw=red700,   fill=red50,    text=red700]   at ($(fullL |- keyY)!0.88!(fullR |- keyY)$) {No: breakdown mode};
+
+% Vertical stabilizing spine & labels
+\draw[->, slate700, line width=1.1pt]
+  (prem.south) -- (g1.north)
+  node[midway, fill=white, inner sep=2pt, font=\sffamily\scriptsize, text=slate700] {Internal states opaque $\rightarrow$ govern external actions};
+
+\draw[->, teal700, line width=1.2pt]
+  (g1.south) -- (g2.north)
+  node[midway, right=4pt, font=\sffamily\scriptsize\bfseries, text=teal700] {Yes};
+
+\draw[->, teal700, line width=1.2pt]
+  (g2.south) -- (g3.north)
+  node[midway, right=4pt, font=\sffamily\scriptsize\bfseries, text=teal700] {Yes};
+
+% Horizontal breakdown arrows ("No")
+\draw[->, red700, line width=1.15pt]
+  (g1.east) -- (f1.west)
+  node[midway, above=2pt, font=\sffamily\scriptsize\bfseries, text=red700] {No};
+
+\draw[->, red700, line width=1.15pt]
+  (g2.east) -- (f2.west)
+  node[midway, above=2pt, font=\sffamily\scriptsize\bfseries, text=red700] {No};
+
+\draw[->, red700, line width=1.15pt]
+  (g4.east) -- (f3.west)
+  node[midway, above=2pt, font=\sffamily\scriptsize\bfseries, text=red700] {No};
+
+% Clean straight vertical drops from Gate 3 down to Path A and Gate 4
+\draw[->, teal700, line width=1.2pt]
+  (pathA.north |- g3.south) -- (pathA.north)
+  node[midway, left=4pt, font=\sffamily\scriptsize\bfseries, text=teal700] {Yes (coordination regime)};
+
+\draw[->, amber700, line width=1.2pt]
+  (g4.north |- g3.south) -- (g4.north)
+  node[midway, right=4pt, font=\sffamily\scriptsize\bfseries, text=amber700] {No (social dilemma)};
+
+% Straight downward convergence from Path A and Gate 4 into Outcome (H5)
+\draw[->, teal700, line width=1.2pt]
+  (pathA.south) -- (pathA.south |- out.north)
+  node[midway, left=4pt, font=\sffamily\scriptsize\bfseries, text=teal700] {Path A: equilibrium selection};
+
+\draw[->, teal700, line width=1.2pt]
+  (g4.south) -- (g4.south |- out.north)
+  node[midway, right=4pt, font=\sffamily\scriptsize\bfseries, text=teal700] {Yes (Path B: deterrence)};
+
+\end{tikzpicture}
+\end{document}

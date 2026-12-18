@@ -157,17 +157,17 @@ def figure_stability_regions(path: str) -> None:
         label=r"Monitoring-degradation band ($0 \leq q \leq 0.3$)",
     )
 
-    # Patience-free boundary: where β_α ≥ β_D (δ*=0)
+    # Coordination boundary: where beta_alpha >= beta_D (delta*=0)
     patience_free_boundary = 0.7  # Mid-range plausible value
     ax.axhline(
         patience_free_boundary,
         color="#10b981",
         linewidth=2.5,
         linestyle="--",
-        label=r"Patience-free boundary ($\delta^*=0$)",
+        label=r"Coordination boundary ($\delta^*=0$)",
         zorder=10,
     )
-    # Shade region where δ*=0 (below the boundary)
+    # Shade region where delta*=0 (below the boundary)
     ax.axhspan(
         d_min,
         patience_free_boundary,
@@ -176,34 +176,36 @@ def figure_stability_regions(path: str) -> None:
         zorder=0,
     )
     ax.text(
-        0.72,
-        0.25,
-        r"Patience-free regime ($\delta^*=0$)",
+        0.54,
+        0.07,
+        r"Coordination regime ($\delta^*=0$)",
         transform=ax.transAxes,
-        fontsize=9,
+        fontsize=8.5,
         fontweight="bold",
         color="#047857",
+        ha="center",
         va="center",
-        bbox=dict(boxstyle="round,pad=0.3", facecolor="white", alpha=0.8, edgecolor="none"),
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="white", alpha=0.85, edgecolor="none"),
     )
     ax.text(
-        0.06,
-        0.9,
+        0.05,
+        0.90,
         "C1* violated\n(defect rational)",
         transform=ax.transAxes,
-        fontsize=9,
+        fontsize=8.8,
         fontweight="bold",
         color="#b91c1c",
         va="top",
     )
     ax.text(
-        0.62,
-        0.18,
+        0.05,
+        0.34,
         "C1* holds\n(cooperate rational)",
         transform=ax.transAxes,
-        fontsize=9,
+        fontsize=8.8,
         fontweight="bold",
         color="#166534",
+        ha="left",
         va="bottom",
     )
     plausible_box = Rectangle(
@@ -214,7 +216,7 @@ def figure_stability_regions(path: str) -> None:
         edgecolor="#f59e0b",
         linewidth=1.0,
         alpha=0.25,
-        label="Plausible range",
+        label="_nolegend_",
     )
     ax.add_patch(plausible_box)
 
@@ -242,7 +244,7 @@ def figure_stability_regions(path: str) -> None:
             Patch(facecolor="#fef3c7", edgecolor="#f59e0b", label="Plausible range"),
         ]
     )
-    ax.legend(handles=handles, loc="upper right", fontsize=8)
+    ax.legend(handles=handles, loc="upper right", fontsize=7.6)
     ax.grid(True, alpha=0.25)
     ax.set_xscale("log")
     ax.set_yscale("log")
@@ -262,7 +264,7 @@ def figure_stability_regions(path: str) -> None:
         boundary = alpha_val + beta_kappa
         ax.plot(beta_kappa, boundary, color=color, linewidth=2, label=f"$\\beta_\\alpha$={alpha_val}")
         ax.fill_between(beta_kappa, d_min, boundary, color=color, alpha=0.08)
-    # Patience-free boundary: mid-range threshold
+    # Coordination boundary: mid-range threshold
     patience_free_alpha = 0.7
     patience_free_beta_D = 0.7
     patience_free_boundary_line = patience_free_alpha + beta_kappa
@@ -272,7 +274,7 @@ def figure_stability_regions(path: str) -> None:
         color="#10b981",
         linewidth=2.5,
         linestyle="--",
-        label=f"Patience-free threshold ($\\beta_\\alpha$={patience_free_alpha})",
+        label=f"Coordination threshold ($\\beta_\\alpha$={patience_free_alpha})",
     )
     ax.axhline(
         patience_free_beta_D,
@@ -380,14 +382,14 @@ def figure_stability_regions(path: str) -> None:
     ax.plot(alpha_values, log_normal_curve, color="#7c3aed", linewidth=2, linestyle="-.", label="Log-normal")
 
     ax.axvspan(alpha_plaus_min, alpha_plaus_max, color="#fef3c7", alpha=0.2, label="Plausible range")
-    # Patience-free boundary: where β_α = β_D = 0.7
+    # Coordination boundary: where beta_alpha = beta_D = 0.7
     patience_free_alpha_c = 0.7
     ax.axvline(
         patience_free_alpha_c,
         color="#10b981",
         linestyle="--",
         linewidth=2.5,
-        label=r"Patience-free boundary ($\beta_\alpha=\beta_D$)",
+        label=r"Coordination boundary ($\beta_\alpha=\beta_D$)",
     )
     ax.set_xlabel(r"$\beta_\alpha$ (coordination value)")
     ax.set_ylabel("Fraction where C1* holds")

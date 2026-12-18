@@ -1,0 +1,134 @@
+module
+
+public import WeakLeviathan
+
+/-!
+# Kernel Axiom Audit
+
+Prints all axioms depended upon by every public theorem and lemma in the Weak
+Leviathan formalization (97 declarations total). Running
+`lake env lean WeakLeviathan/Audit.lean` verifies that only standard
+Lean/Mathlib axioms (`propext`, `Classical.choice`, `Quot.sound`) appear, with
+zero `sorryAx` and zero custom axioms.
+-/
+
+@[expose] public section
+
+-- Section 2.1 & Supplementary S1
+#print axioms WeakLeviathan.HedgingModel.continuousAt_piH_piNH
+#print axioms WeakLeviathan.HedgingModel.lemma1_payoff_diff_zero
+#print axioms WeakLeviathan.HedgingModel.lemma1_hedging_dominates_at_zero
+#print axioms WeakLeviathan.HedgingModel.lemma1_no_zero_hedging_ess
+#print axioms WeakLeviathan.HedgingModel.lemma1_replicator_instability_near_zero
+#print axioms WeakLeviathan.HedgingModel.supp_s1_saturation_limit
+#print axioms WeakLeviathan.HedgingModel.supp_s1_payoff_at_one_lt
+#print axioms WeakLeviathan.HedgingModel.supp_s1_interior_equilibrium_exists
+#print axioms WeakLeviathan.HedgingModel.supp_s1_asymptotic_stability_deriv
+#print axioms WeakLeviathan.HedgingModel.supp_s1_mutation_boundary_signs
+#print axioms WeakLeviathan.HedgingModel.supp_s1_mutation_interior_rest_point_exists
+#print axioms WeakLeviathan.HedgingModel.supp_s1_mutation_persistence
+
+-- Section 2.2 (Proposition 1)
+#print axioms WeakLeviathan.VerificationBudget.overhead_nonneg
+#print axioms WeakLeviathan.VerificationBudget.overhead_pos_of_component_pos
+#print axioms WeakLeviathan.VerificationBudget.prop1_simulation_bound
+#print axioms WeakLeviathan.VerificationBudget.prop1_necessity_contradicts_equal_capacity
+#print axioms WeakLeviathan.VerificationBudget.prop1_slack_or_asymmetric_feasible
+#print axioms WeakLeviathan.VerificationBudget.observability_asymmetry_channel_bounds
+
+-- Section 3 (Theorem 1 & Corollary 1)
+#print axioms WeakLeviathan.GovernanceParams.kappa_eff_nonneg
+#print axioms WeakLeviathan.GovernanceParams.victim_harm_sum
+#print axioms WeakLeviathan.GovernanceParams.all_defect_stage_nash
+#print axioms WeakLeviathan.GovernanceParams.irreversibility_essential
+#print axioms WeakLeviathan.GovernanceParams.discounted_constant_tsum
+#print axioms WeakLeviathan.GovernanceParams.oversight_cancels
+#print axioms WeakLeviathan.GovernanceParams.one_sub_mul_pos
+#print axioms WeakLeviathan.GovernanceParams.perpetual_deviation_bellman_iff
+#print axioms WeakLeviathan.GovernanceParams.one_shot_iff_perpetual_iff_linear
+#print axioms WeakLeviathan.GovernanceParams.thm1_c1starstar_iff_ic
+#print axioms WeakLeviathan.GovernanceParams.thm1_coordination_regime_robust
+#print axioms WeakLeviathan.GovernanceParams.thm1_additive_core_unique
+#print axioms WeakLeviathan.GovernanceParams.thm1_c2star_conservative
+#print axioms WeakLeviathan.GovernanceParams.thm1_zero_outside_option_never_binds
+#print axioms WeakLeviathan.GovernanceParams.thm1_joint_sufficiency
+#print axioms WeakLeviathan.GovernanceParams.thm1_c1star_myopic_best_response
+#print axioms WeakLeviathan.GovernanceParams.thm1_c1star_not_necessary_witness
+#print axioms WeakLeviathan.GovernanceParams.cor1_rho_zero_recovers_continuation
+#print axioms WeakLeviathan.GovernanceParams.cor1_immediate_iff_ic
+#print axioms WeakLeviathan.GovernanceParams.cor1_myopic_subset_iff_c1star
+#print axioms WeakLeviathan.GovernanceParams.cor1_neither_regime_implies_other
+
+-- Eqs. (8)-(9) & Supplementary S2
+#print axioms WeakLeviathan.ComparativeStatics.deriv_deltaFormula_kappaEff
+#print axioms WeakLeviathan.ComparativeStatics.supp_s2_diminishing_returns_ratios
+#print axioms WeakLeviathan.ComparativeStatics.deriv_deltaFormula_q
+#print axioms WeakLeviathan.ComparativeStatics.deltaFormula_strictMono_q
+#print axioms WeakLeviathan.ComparativeStatics.eq8_qbar_iff
+#print axioms WeakLeviathan.ComparativeStatics.eq9_lever_ratio
+#print axioms WeakLeviathan.ComparativeStatics.supp_s2_cross_derivative_substitutes
+#print axioms WeakLeviathan.ComparativeStatics.supp_s2_boundary_jump_and_benchmarks
+
+-- Section 5 (Proposition 2)
+#print axioms WeakLeviathan.Architecture.binary_state_cannot_identify_deviator
+#print axioms WeakLeviathan.Architecture.prop2_weak_leviathan_mediation
+
+-- Supplementary S3 (Coalitions & False Alarms)
+#print axioms WeakLeviathan.CoalitionsAndFalseAlarms.supp_s3_case_ES
+#print axioms WeakLeviathan.CoalitionsAndFalseAlarms.supp_s3_case_AP
+#print axioms WeakLeviathan.CoalitionsAndFalseAlarms.supp_s3_case_AP_quorum_one
+#print axioms WeakLeviathan.CoalitionsAndFalseAlarms.supp_s3_case_NR
+#print axioms WeakLeviathan.CoalitionsAndFalseAlarms.supp_s3_case_SL
+#print axioms WeakLeviathan.CoalitionsAndFalseAlarms.one_sub_mul_one_sub_pos
+#print axioms WeakLeviathan.CoalitionsAndFalseAlarms.supp_s3_grim_false_alarm_bellman
+#print axioms WeakLeviathan.CoalitionsAndFalseAlarms.supp_s3_false_alarm_reduces_at_zero
+#print axioms WeakLeviathan.CoalitionsAndFalseAlarms.supp_s3_false_alarm_complete
+#print axioms WeakLeviathan.CoalitionsAndFalseAlarms.supp_s3_green_porter_ic_iff
+
+-- Branch B1 (Dec-POMDP Belief-Communication Substitution, Agreement Entropy & Quotients)
+#print axioms WeakLeviathan.InformationConstraints.InfoDecomposition.l11_mutual_info_chain_rule
+#print axioms WeakLeviathan.InformationConstraints.InfoDecomposition.l11_belief_channel_substitution
+#print axioms WeakLeviathan.InformationConstraints.l11_finite_kl_nonneg
+#print axioms WeakLeviathan.InformationConstraints.l12_agreement_entropy_bound
+#print axioms WeakLeviathan.InformationConstraints.l12_coordination_impossible_above_ceiling
+#print axioms WeakLeviathan.InformationConstraints.l12_concave_jensen_two_point
+#print axioms WeakLeviathan.InformationConstraints.l12_fano_stability_before_info_loss
+#print axioms WeakLeviathan.InformationConstraints.l13_public_state_card_two
+#print axioms WeakLeviathan.InformationConstraints.l13_quotient_policy_factorization
+
+-- Branches B2 & B3.1-3.2 (Multi-Agent Collapse, Spot-Checking, Heuristics & Learning Limits)
+#print axioms WeakLeviathan.SimulationAndHeuristics.l21_n_agent_productivity_collapse
+#print axioms WeakLeviathan.SimulationAndHeuristics.l21_oesterheld_gfb_collapse
+#print axioms WeakLeviathan.SimulationAndHeuristics.l22_nested_belief_exponential
+#print axioms WeakLeviathan.SimulationAndHeuristics.l22_mean_field_attribution_blindness
+#print axioms WeakLeviathan.SimulationAndHeuristics.l23_external_spot_check_iff
+#print axioms WeakLeviathan.SimulationAndHeuristics.l23_internal_backdoor_evasion
+#print axioms WeakLeviathan.SimulationAndHeuristics.l31_heuristic_pigeonhole_collision
+#print axioms WeakLeviathan.SimulationAndHeuristics.l31_reverse_simulation_mimicry_gain
+#print axioms WeakLeviathan.SimulationAndHeuristics.l32_heuristic_escalation_wall
+#print axioms WeakLeviathan.SimulationAndHeuristics.l32_deterministic_predictor_diagonalization
+#print axioms WeakLeviathan.SimulationAndHeuristics.l32_no_swap_regret_dilemma_and_first_strike_failure
+
+-- Leaves L3.3, L4.2, L4.3 (Cryptographic Verification Limits, Out-of-Band Gateways & Taxonomy)
+#print axioms WeakLeviathan.VerificationLimits.l33_self_referential_semantic_undecidability
+#print axioms WeakLeviathan.VerificationLimits.l33_two_model_spoofing_without_binding
+#print axioms WeakLeviathan.VerificationLimits.l33_zkml_backdoor_and_input_omission_orthogonality
+#print axioms WeakLeviathan.VerificationLimits.l42_canonicalization_eliminates_surface_stego_and_lifts_mi
+#print axioms WeakLeviathan.VerificationLimits.l42_fixed_bucket_vs_sliding_window_caps_temptation
+#print axioms WeakLeviathan.VerificationLimits.l43_four_class_pipeline_coverage
+#print axioms WeakLeviathan.VerificationLimits.l43_ungrounded_program_equilibrium_defeated
+
+-- Leaf L4.1 (Uniform Non-Stationary Robust-Blackwell Immunity)
+#print axioms WeakLeviathan.BlackwellImmunity.l41_punish_state_exact
+#print axioms WeakLeviathan.BlackwellImmunity.l41_always_coop_exact
+#print axioms WeakLeviathan.BlackwellImmunity.l41_robust_blackwell_finite_horizon
+#print axioms WeakLeviathan.BlackwellImmunity.l41_robust_blackwell_asymptotic_optimality
+#print axioms WeakLeviathan.BlackwellImmunity.l41_burst_necessity_and_false_alarm_closure
+
+-- Branch B5 (Genesis Selection, Two-Tier Net Efficiency Corridor & Divide-and-Induce)
+#print axioms WeakLeviathan.Genesis.l51_sleeper_breaks_naive_single_crossing
+#print axioms WeakLeviathan.Genesis.l51_pooling_safe_dominance_and_tainted_exit
+#print axioms WeakLeviathan.Genesis.l52_token_bucket_restores_deterrence
+#print axioms WeakLeviathan.Genesis.l52_two_tier_net_welfare_corridor
+#print axioms WeakLeviathan.Genesis.EntryGame.l53_divide_and_induce_ieds
+#print axioms WeakLeviathan.Genesis.EntryGame.l53_budget_lower_bound_and_nonexclusive_break

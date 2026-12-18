@@ -1,0 +1,308 @@
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\let\bottomrule\botrule
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{S\arabic{section}.\arabic{subsection}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\newcommand{\VdynOverall}{95.8\%}
+\newcommand{\Vmyopic}{97.5\%}
+\newcommand{\Vimmediate}{97.8\%}
+\newcommand{\Vcross}{95.6\%}
+\newcommand{\VdynQzero}{96.3\%}
+\newcommand{\VCOneDyn}{97.9\%}
+\newcommand{\VCTwo}{97.8\%}
+\newcommand{\VCOne}{99.7\%}
+\newcommand{\VdynQhalf}{93.5\%}
+\newcommand{\VdynQthree}{95.1\%}
+
+\begin{document}
+
+\title[Electronic Supplementary Material: The Weak Leviathan]{Electronic Supplementary Material: The Weak Leviathan: Action-Based Mediation and Stability Conditions for Multi-Agent AI Governance}
+
+\author*[1]{\fnm{Martin} \sur{Hofmann}}\email{martin.hofmann@tu-ilmenau.de}
+\author[2]{\fnm{Johannes} \sur{Viehweg}}\email{johannes.viehweg@hszg.de}
+\author[1,3,4]{\fnm{Patrick} \sur{M\"ader}}\email{patrick.maeder@tu-ilmenau.de}
+
+\affil*[1]{\orgname{Technische Universit\"at Ilmenau}, \orgaddress{\city{Ilmenau}, \country{Germany}}}
+\affil[2]{\orgname{Hochschule Zittau/G\"orlitz}, \orgaddress{\city{Zittau}, \country{Germany}}}
+\affil[3]{\orgname{Friedrich Schiller University Jena}, \orgaddress{\city{Jena}, \country{Germany}}}
+\affil[4]{\orgname{German Centre for Integrative Biodiversity Research (iDiv) Halle-Jena-Leipzig}, \orgaddress{\city{Leipzig}, \country{Germany}}}
+
+\abstract{This Electronic Supplementary Material accompanies \emph{The Weak Leviathan: Action-Based Mediation and Stability Conditions for Multi-Agent AI Governance}. It provides five technical extensions referenced in the main article: (S1)~interior equilibrium and deterministic mutation--selection robustness for the strategic-hedging game; (S2)~physical timescale calibrations and analytical scaling properties of the patience threshold $\delta^*(q)$; (S3)~coalition removal structures (equal share, appropriation, non-rival, and superlinear) together with false-alarm and finite-punishment extensions; (S4)~computational methods, the full $\pm 20\%$ range-sensitivity table, Sobol variance decomposition details, and supplementary diagnostic figures; and (S5)~extended derivations for the internal-verification tetralemma, constrained-agreement entropy compression, uniform non-stationary Blackwell immunity, out-of-band gateway canonicalization and Genesis selection, the 146-episode multi-model code-sandbox governance protocol and cross-family empirical ledger (Table~S2), and the 11-module, 97-theorem Lean~4 correspondence ledger. Complete code and data to regenerate every reported quantity are available in the public reproduction repository.}
+
+\keywords{AI governance, Multi-agent coordination, Imperfect public monitoring, Sensitivity analysis, Coalition deviations, False alarms}
+
+\maketitle
+
+\section{Hedging Under Mutation--Selection Dynamics}
+\label{sup:mutation}
+
+In Section~2.1 of the main text, Lemma~1 shows that no evolutionarily stable strategy (ESS) has zero hedging ($p = 0$) under interference assumptions (i)--(iii). Here we state the saturation condition that yields an asymptotically stable interior equilibrium and verify its robustness to symmetric mutation.
+
+\medskip
+\noindent\emph{Remark (interior equilibrium).}
+Assume the security return at full hedging satisfies the saturation bound
+\begin{equation}
+\rho(1) \;<\; \gamma + \frac{\gamma[\sigma(1)-1]}{h} + \frac{C_H - L(0)}{Rh},
+\label{eq:sup_interior}
+\end{equation}
+which reduces to $\rho(1) < \gamma + C_H/(Rh)$ when $\sigma(1) = 1$ and $L(0) = 0$ (where full hedging leaves a lone non-hedger unexploited). Condition \eqref{eq:sup_interior} implies $\pi_H(1) < \pi_{NH}(1)$. Because $\pi_H(0) > \pi_{NH}(0)$ by Lemma~1, continuity guarantees an interior equilibrium $p^* \in (0,1)$. This equilibrium is asymptotically stable under replicator dynamics because
+\begin{equation}
+\frac{d}{dp}\bigl[\pi_H(p)-\pi_{NH}(p)\bigr]\Big|_{p^*} \;=\; Rh\rho'(p^*) - R\gamma\sigma'(p^*) - L'(1-p^*) \;<\; 0,
+\end{equation}
+given $\rho' < 0$, $\sigma' > 0$, and $L' \geq 0$. These saturation conditions supplement assumptions (i)--(iii) and appear here because the main text requires only the conclusion that equilibrium hedging is strictly positive.
+
+We verify deterministic robustness by adding symmetric mutation at rate $\mu > 0$ to the replicator equation \citep{nowak.2006,sandholm.2010}:
+\begin{equation}
+\dot p \;=\; p(1-p)\bigl[\pi_H(p)-\pi_{NH}(p)\bigr] + \mu(1-2p).
+\end{equation}
+At $\mu = 0$, the interior rest point $p^*$ is hyperbolic and asymptotically stable because the payoff-difference derivative at $p^*$ is strictly negative. By the implicit function theorem, the perturbed dynamics retain a nearby asymptotically stable interior rest point $p^*(\mu)$ for all sufficiently small $\mu$, with $p^*(\mu) \to p^*$ as $\mu \to 0$. Moreover, mutation cannot restore $p = 0$: at $p = 0$, the selection term vanishes and the mutation term equals $+\mu > 0$, while near $p = 0$ the selection term is strictly positive by Lemma~1. Selection therefore maintains positive hedging even under continual mutation.
+
+\section{Parameter Calibrations and Threshold Scaling Analysis}
+\label{sup:scaling}
+
+\subsection{Timescale calibrations and bounds}
+\label{sup:mapping}
+
+The dimensionless parameter ranges in Table~2 of the main text combine physical limits on signal propagation and channel capacity with conservative engineering estimates.
+
+\paragraph{Defection temptation.}
+The temptation payoff $\beta_D = \Delta r \cdot \tau$ scales with excess resources extracted during the round-trip detection delay $\tau = 2d/c_{\mathrm{light}}$ (for Earth-scale distances $d \sim 10^4$\,km, $\tau \gtrsim 67$\,ms). Let $r_{\mathrm{coop}}$ denote the cooperative extraction rate, $r_{\mathrm{def}}$ the defection rate, and $\Delta r = r_{\mathrm{def}} - r_{\mathrm{coop}}$. Normalizing the per-period baseline payoff $r_{\mathrm{coop}}T_0 = 1$ gives
+\begin{equation}
+\beta_D \;=\; \frac{\Delta r}{r_{\mathrm{coop}}}\,\frac{\tau}{T_0}.
+\end{equation}
+The decision period $T_0$ does not cancel. Given anomalous usage thresholds $\Delta r/r_{\mathrm{coop}} \lesssim 2$ and $\tau \sim 0.07$\,s, the range $\beta_D \in [0.05, 1.0]$ corresponds to decision periods $T_0$ between roughly $0.1$ and $3$ seconds (covering automated resource contention, cyber operations, and high-frequency markets). Slow decision cycles such as diplomatic negotiations satisfy $\tau/T_0 \to 0$ and fall automatically into the coordination regime ($\beta_\alpha \geq \beta_D$); the fast loop is therefore where the stability constraints bind.
+
+\paragraph{Coordination value.}
+The underlying empirical statistic is the normalized mutual information $\hat\alpha_{\mathrm{MI}} = I(X;Y)/H(Y)$ between task-specific coordination signals $X$ and realized actions $Y$ across a nondegenerate task distribution (Main Text, Section~3.1). Shannon capacity bounds $I(X;Y) \leq W\Delta t\log_2(1+\mathrm{SNR})$ \citep{shannon.1948,cover.thomas.2006}, and entropy bounds $I(X;Y) \leq H(Y)$, so $\hat\alpha_{\mathrm{MI}} \leq 1$ holds universally. Under the stipulated identity calibration $\psi = \mathrm{id}$, $\beta_\alpha = \psi(\hat\alpha_{\mathrm{MI}}) \leq 1$ follows as a normalization rather than a physical law. Logarithmic scaling in $\mathrm{SNR}$ produces diminishing returns: elasticity $\varepsilon_{\mathrm{SNR}} = \mathrm{SNR}/[(1+\mathrm{SNR})\ln(1+\mathrm{SNR})]$ declines from $0.72$ at $\mathrm{SNR}=1$ to $0.21$ at $\mathrm{SNR}=100$, and bandwidth above $W_{\mathrm{sat}} = H(Y)/[\Delta t\log_2(1+\mathrm{SNR})]$ provides no further gain. For complex action spaces ($H(Y)\sim 10$~bits) or noisy channels ($\mathrm{SNR}\sim 2$), plausible values span $\beta_\alpha \in [0.3, 0.9]$.
+
+\paragraph{Conflict cost.}
+When $N-1$ peers retaliate with mobilization fraction $f \in [0.1, 0.5]$, effective conflict cost $\beta_\kappa = (N-1)f$ scales with $N-1$. In the Monte Carlo and Sobol simulations (Main Text, Section~4.1), $\beta_\kappa$ is nevertheless sampled independently of $N$ over $[0.5, 3.0]$. This choice overstates deterrence at small $N$ (where the upper bound at $N=2$ is $0.5$ while the sampler reaches $3.0$) and understates it at large $N$, making small-group participation fragility conservative; independent inputs are also required by standard Saltelli Sobol estimators.
+
+\paragraph{Participation parameters.}
+The per-member oversight value $\beta_\Omega \in [0.05, 0.3]$ and lump-sum removal gain $\beta_\ell \in [0.1, 0.5]$ are stipulations rather than physical derivations, chosen small relative to $\beta_\alpha$ so that the conservative condition $\textnormal{C2*}$ (which drops $\beta_\alpha$) is non-trivial. Because $\beta_\Omega$, $v_{\mathrm{out}}$, and $\delta$ lead global sensitivity rankings, measuring $\beta_\Omega$ and $v_{\mathrm{out}}$ is a first-order priority before deployment.
+
+\subsection{Scaling analysis of the patience threshold}
+\label{sup:threshold_scaling}
+
+Write the continuation threshold of Main Text Theorem~2 for $g = \beta_D - \beta_\alpha > 0$ and $\kappa_{\mathrm{eff}} = \beta_\alpha + \beta_\kappa$ as
+\begin{equation}
+\delta^*(q) \;=\; \frac{g}{g + (1-q)\kappa_{\mathrm{eff}}} \qquad (g > 0).
+\end{equation}
+
+\paragraph{Diminishing returns to deterrence.}
+Differentiating with respect to $\kappa_{\mathrm{eff}}$ yields
+\begin{equation}
+\left|\frac{\partial \delta^*}{\partial \kappa_{\mathrm{eff}}}\right| \;=\; \frac{g(1-q)}{\bigl(g+(1-q)\kappa_{\mathrm{eff}}\bigr)^2}.
+\end{equation}
+At $q=0$, marginal sensitivity equals $1/g$ as $\kappa_{\mathrm{eff}}\to 0$, falls four-fold at $\kappa_{\mathrm{eff}} = g$, and drops by a factor of $121$ at $\kappa_{\mathrm{eff}} = 10g$: punishment penalties exhibit diminishing returns.
+
+\paragraph{Asymmetry and substitutability of design levers.}
+Because $\beta_\alpha$ both shrinks $g$ ($\partial g/\partial \beta_\alpha = -1$) and increases $\kappa_{\mathrm{eff}}$ ($\partial\kappa_{\mathrm{eff}}/\partial \beta_\alpha = +1$), for $g>0$ and $q < 1$,
+\begin{equation}
+\frac{\bigl|\partial\delta^*/\partial\beta_\alpha\bigr|}{\bigl|\partial\delta^*/\partial\beta_\kappa\bigr|} \;=\; \frac{g + \kappa_{\mathrm{eff}}}{g} \;>\; 1
+\end{equation}
+in normalized payoff units (both derivatives vanish when $g \leq 0$; translating to engineering units requires cost normalization). Writing $D = g + (1-q)\kappa_{\mathrm{eff}}$, the cross-derivative
+\begin{equation}
+\frac{\partial^2\delta^*}{\partial\beta_\alpha\,\partial\beta_\kappa} \;=\; \frac{(1-q)\,(D - 2gq)}{D^3}
+\end{equation}
+is positive whenever $q < 1/2$ (and more generally when $D > 2gq$), confirming that signal quality and deterrence act as substitutes in relaxing patience requirements.
+
+\paragraph{Threshold behavior near the coordination boundary.}
+At $\beta_\alpha = \beta_D$ ($g=0$), $\delta^*(q)$ is continuous while its right derivative jumps from $0$ to $1/[(1-q)\kappa_{\mathrm{eff}}]$. Required patience reaches $\delta^* = 0.1$ within $g = (1-q)\kappa_{\mathrm{eff}}/9$ of the boundary, and reaches $\delta^* = 0.9$ at $g = 9(1-q)\kappa_{\mathrm{eff}}$. Four structural limits follow directly: (1)~under $\psi = \mathrm{id}$, $\hat\alpha_{\mathrm{MI}} \leq 1$ makes the coordination regime unreachable whenever $\beta_D > 1$; (2)~under Earth-scale delay $\tau \gtrsim 67$\,ms, $\beta_D \gtrsim 0.05$ holds for fast loops ($T_0 \lesssim 3$\,s); (3)~for $g > 0$, $\delta^*(q) \to 1$ as $q \to 1$, so severe monitoring failure breaks continuation cooperation regardless of deterrence; and (4)~if $v_{\mathrm{out}} \approx \beta_\alpha$, small groups ($N=2,3$) remain vulnerable unless $\beta_\Omega$ covers $\beta_\ell/N$.
+
+\section{Coalition Removal Deviations and False Alarms}
+\label{sup:coalitions_false}
+
+\subsection{Coalition removal case analysis}
+\label{sup:coalitions}
+
+To evaluate coalitional mechanism removal, generalize $\textnormal{C2*}$ using a removal-value function $W: 2^{\{1,\ldots,N\}} \to \mathbb{R}_{\geq 0}$, where $W(S)$ is the removal gain captured by coalition $S$. Assume (i) removal requires coalition size $|S| \geq m$ (baseline $m=1$) and (ii) transferable utility with equal sharing within $S$. A coalition member forfeits the oversight flow present value and receives $W(S)/|S|$, giving the general condition over all admissible coalitions $\mathcal{A}$:
+\begin{equation}
+\frac{\beta_\Omega}{1-\delta} \;\geq\; \max_{S \in \mathcal{A},\, S \ni i} \frac{W(S)}{|S|}.
+\label{eq:sup_master_coalition}
+\end{equation}
+Evaluating \eqref{eq:sup_master_coalition} under four standard structures for $W(S)$ determines whether group-size dilution holds:
+\begin{itemize}
+\item \emph{Case ES (equal-share rival pool; main-text baseline):} $W(S) = |S|\,\beta_\ell/N$, giving $W(S)/|S| = \beta_\ell/N$ for every coalition. Any quorum $m$ limits coalition feasibility without changing the per-member condition, recovering $\textnormal{C2*}$ for both individuals and groups.
+\item \emph{Case AP (coalition appropriation):} the removing coalition captures the full pool, $W(S) = \beta_\ell$ for $|S| \geq m$. Then $W(S)/|S| = \beta_\ell/|S|$ binds at the smallest admissible coalition, $\beta_\Omega/(1-\delta) \geq \beta_\ell/m$. Under $m=1$ (a single-agent removal reward), dilution disappears completely ($\delta \geq 1 - \beta_\Omega/\beta_\ell$). Replacing Case~ES with $m=2$ appropriation lowers the continuation volume $V_{\mathrm{dynamic}}$ over the baseline ranges from $\VdynOverall{}$ to $86.4\%$.
+\item \emph{Case NR (non-rival benefit):} every agent receives the full freed benefit regardless of coalition size, $W(S) = |S|\,\beta_\ell$, so $W(S)/|S| = \beta_\ell$ for all $S$. Dilution disappears and larger $N$ confers no participation benefit.
+\item \emph{Case SL (superlinear):} if $W(S)/|S|$ rises with $|S|$ (such as $W(S) = \beta_\ell(|S|/N)^2 N$), the grand coalition binds, $\beta_\Omega/(1-\delta) \geq W(N)/N$, and equal-split allocations may fail, requiring coalition-proof mechanism design \citep{bernheim.peleg.whinston.1987}.
+\end{itemize}
+Determining which structure holds is an empirical property of the deployment (shared pool, appropriable prize, or non-rival relaxation). Under the stage-game Nash assumption of Main Text Section~3.1, mutual defection remains a stage equilibrium, and the public mechanism performs equilibrium selection \citep{aumann.1974,aumann.1987}.
+
+\subsection{False alarms and finite punishments}
+\label{sup:false_alarms}
+
+Extend the binary public signal to include a false-alarm rate $r = \varepsilon = \Pr(y = \mathrm{bad} \mid C^N)$ alongside miss rate $q = \Pr(y = \mathrm{good} \mid D_i, C_{-i})$. Because signals are conditioned on the action profile, the undetected-deviation branch has no separate false-alarm event. Under grim-trigger strategies, false alarms trigger permanent mutual defection along the cooperative path:
+\begin{equation}
+V_C^{r} \;=\; \beta_\alpha + \delta\bigl[(1-r)V_C^{r} + r V_P\bigr]
+\quad\Longrightarrow\quad
+V_C^{r} \;=\; \frac{\beta_\alpha(1-\delta) - \delta r\beta_\kappa}{(1-\delta)\bigl(1-\delta(1-r)\bigr)},
+\end{equation}
+with $V_P = -\beta_\kappa/(1-\delta)$, while the unilateral deviation recursion $V_D$ (Main Text Section~3.2) stays unchanged. Solving $V_C^{r} \geq V_D$ for $g = \beta_D - \beta_\alpha > 0$ gives
+\begin{equation}
+\delta \;\geq\; \delta^*(q,r) \;=\; \frac{g}{\,g(1-r) + (1-q-r)\,\kappa_{\mathrm{eff}}\,},
+\label{eq:sup_delta_qr}
+\end{equation}
+which reduces to $\delta^*(q)$ at $r=0$. From \eqref{eq:sup_delta_qr}, feasibility requires $\delta^*(q,r) \leq 1$, or $(1-q-r)\kappa_{\mathrm{eff}} \geq g r$. Thus rule informativeness $q + r < 1$ is necessary for cooperation, though insufficient if $g r$ is large. At $q + r = 1$ the signal carries zero information; for $q + r > 1$ it correlates negatively with deviations, and relabeling (punishing the nominal ``good'' signal) restores positive informativeness.
+
+Because grim trigger turns every false alarm into permanent conflict, equilibrium welfare declines linearly in $r$ to first order. Under a finite $T$-period punishment \citep{green.porter.1984}, cooperative-state and punishment continuation values satisfy
+\begin{equation}
+V_{P,T} \;=\; P\,\frac{1-\delta^T}{1-\delta} + \delta^T V_G,
+\qquad
+V_G \;=\; R + \delta\bigl[(1-r)V_G + r\,V_{P,T}\bigr],
+\end{equation}
+with $R = \beta_\alpha$ and $P = -\beta_\kappa$ (excluding $\beta_\Omega$). Unilateral incentive compatibility then requires
+\begin{equation}
+\beta_D - R \;\leq\; \delta\,(1-q-r)\,\bigl(V_G - V_{P,T}\bigr).
+\end{equation}
+Finite punishment phases improve expected welfare over grim trigger whenever some finite $T$ satisfies incentive compatibility; optimal public equilibria can be characterized by self-generation \citep{abreu.1990,fudenberg.1994}. The main-text threshold $\delta^*(q)$ is exact at $r = 0$ and serves as a lower bound on required patience whenever $r > 0$.
+
+\section{Computational Methods, Sensitivity Tables, and Extended Figures}
+\label{sup:computational}
+
+\subsection{Monte Carlo and Sobol estimators}
+All quantitative checks were run in Python (NumPy/SciPy) with fixed seed~$0$ and are reproducible from \url{https://github.com/CeadeS/multi_si_pub}. Stability volumes draw $2 \times 10^5$ uniform samples across all eight parameters over Main Text Table~2's baseline ranges. Per-condition stability volumes are $V_{\mathrm{C1*}} = \VCOne{}$, $V_{\mathrm{C1**}} = \VCOneDyn{}$, and $V_{\mathrm{C2*}} = \VCTwo{}$, while joint volumes are $V_{\mathrm{dynamic}} = \VdynOverall{}$, $V_{\mathrm{immediate}} = \Vimmediate{}$, and $V_{\mathrm{myopic}} = \Vmyopic{}$ (the intersection across all three regimes, $95.6\%$, is retained in the code repository for reference). Fixing $q=0$ yields $V_{\mathrm{dynamic}} = \VdynQzero{}$, falling to $\VdynQthree{}$ at $q=0.3$ and $\VdynQhalf{}$ at $q=0.5$ (while $V_{\mathrm{C1**}}$ declines from $98.5\%$ at $q=0$ to $95.6\%$ at $q=0.5$). Figure~\ref{fig:sup_regions} illustrates the immediate-enforcement deterrence boundary $\textnormal{C1*}$ across $(\beta_\kappa, \beta_D)$ (panel~a), across $\beta_\alpha$ values (panel~b), and across four alternative prior distributions (panel~c).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/stability_regions.pdf}
+\caption{\textbf{Immediate-enforcement deterrence regions ($\textnormal{C1*}$).} \textbf{How to read:} \textbf{(a)}~Log-log plane plotting deterrence strength $\beta_\kappa$ against defection temptation $\beta_D$ at $\beta_\alpha = 0.7$. Points below the solid curve ($q=0$) are green (immediate cooperation rational); points above are pink (defection rational). The gray band between solid ($q=0$) and dashed ($q=0.3$) curves shows monitoring degradation. Below the dashed green line ($\delta^*=0$) lies the coordination regime, the red star marks anchor $(\beta_\kappa=1.0, \beta_D=0.4)$, and the orange rectangle marks plausible ranges. \textbf{(b)}~Varying $\beta_\alpha \in \{0.3, 0.5, 0.7, 0.9\}$ (purple to light green) shows how higher $\beta_\alpha$ lifts the $\beta_D$ ceiling at $q=0$ (dotted line: $\beta_\alpha = 0.7$; shaded boxes: plausible ranges). \textbf{(c)}~Across four prior families (Uniform, Log-uniform, Normal, Log-normal), the $\textnormal{C1*}$ hold fraction at $q=0$ stays near $1.0$ over the shaded plausible $\beta_\alpha$ range and equals $1.0$ past the vertical dashed boundary ($\beta_\alpha = \beta_D$).}
+\label{fig:sup_regions}
+\end{figure}
+
+Global variance decomposition uses Saltelli Sobol estimators \citep{sobol.1993,saltelli.2002} over $d=8$ inputs with $2 \times 10^4$ base samples ($2 \times 10^5$ total evaluations) across all group sizes and $10^4$ base samples per fixed $N \in \{2,3,5,10\}$. On the conservative continuation margin $S_{\mathrm{dynamic}}$, total-order indices $S_T$ rank $\beta_\Omega$ ($0.686$) ahead of $\delta$ ($0.284$), $\beta_D$ ($0.097$), $\beta_\alpha$ ($0.063$), $N$ ($0.053$), $\beta_\ell$ ($0.028$), $\beta_\kappa$ ($0.024$), and $q$ ($0.002$). Conditioned on fixed $N$, $\beta_\Omega$ leads at every group size ($0.602$ at $N=2$ to $0.691$ at $N=10$), $\delta$ ranks second throughout ($0.320$ at $N=2$ to $0.307$ at $N=10$), and $\beta_\ell$ starts third at $N=2$ ($0.105$) before declining under equal-share dilution ($0.004$ at $N=10$). Figure~\ref{fig:sup_sobol_n} shows the leading Sobol trajectories by $N$ (panel~a) and the normalized contribution of all eight inputs (panel~b).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/sobol_sensitivity_by_n.pdf}
+\caption{\textbf{Global Sobol total-order indices conditioned on fixed group sizes $N \in \{2, 3, 5, 10\}$.} \textbf{How to read:} \textbf{(a)}~Lines track the top three total-order Sobol indices $S_T$ (vertical) across group sizes $N \in \{2,3,5,10\}$ (horizontal); higher values mean greater variance share in the stability margin. Oversight $\beta_\Omega$ (green) stays above the dotted $S_T = 0.5$ line, discount factor $\delta$ (red) remains near $0.30$, and removal gain $\beta_\ell$ (orange) decays toward zero under dilution (vertical dashed line: $N=4$). \textbf{(b)}~Stacked bars normalize all eight $S_T$ values at each $N$ to sum to $1.0$: $\beta_\Omega$ (green) and $\delta$ (red) dominate throughout, $\beta_\ell$ (yellow) shrinks with $N$, and miss rate $q$ is near zero.}
+\label{fig:sup_sobol_n}
+\end{figure}
+
+\subsection{Range-sensitivity analysis}
+Each parameter's baseline range is narrowed and widened by $\pm 20\%$ around its midpoint (capped at hard physical limits: $\beta_\alpha \leq 1$, $\delta \leq 1$, $q \geq 0$, and $N \in [2, 12]$), and $V_{\mathrm{dynamic}}$ is recomputed over $2 \times 10^5$ draws. The range-sensitivity coefficient is
+\begin{equation}
+S \;=\; \frac{\max\bigl(|V_{\mathrm{narrow}} - V_{\mathrm{base}}|,\,|V_{\mathrm{wide}} - V_{\mathrm{base}}|\bigr)}{0.2\,V_{\mathrm{base}}}, \qquad V_{\mathrm{base}} = 0.9582.
+\label{eq:sup_range_s}
+\end{equation}
+Table~\ref{tab:sup_range_sens} reports all eight range variations and corresponding $S$ values from \eqref{eq:sup_range_s}.
+
+\begin{table}[htbp]
+\caption{Sensitivity of the conservative continuation volume $V_{\mathrm{dynamic}} = \Pr[\textnormal{C1**} \land \textnormal{C2*}]$ to $\pm 20\%$ one-at-a-time parameter-range variations around the baseline $95.82\%$ ($2 \times 10^5$ draws, seed~$0$).}
+\label{tab:sup_range_sens}
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Parameter} & \textbf{Narrow range} & \textbf{Wide range} & $V_{\mathrm{narrow}}$ & $V_{\mathrm{wide}}$ & \textbf{$S$} \\
+\midrule
+$\delta$ (patience) & $[0.185, 0.865]$ & $[0.015, 1.0]$ & 97.26\% & 93.26\% & $\mathbf{0.133}$ \\
+$\beta_\Omega$ (oversight) & $[0.075, 0.275]$ & $[0.025, 0.325]$ & 96.69\% & 93.95\% & $0.097$ \\
+$N$ (group size) & $\{3,\ldots,9\}$ & $\{2,\ldots,11\}$ & 96.82\% & 96.04\% & $0.052$ \\
+$\beta_D$ (temptation) & $[0.145, 0.905]$ & $[0.0, 1.095]$ & 96.36\% & 95.10\% & $0.038$ \\
+$\beta_\alpha$ (coord.\ quality) & $[0.36, 0.84]$ & $[0.24, 0.96]$ & 96.14\% & 95.47\% & $0.018$ \\
+$\beta_\kappa$ (conflict cost) & $[0.75, 2.75]$ & $[0.25, 3.25]$ & 95.99\% & 95.57\% & $0.013$ \\
+$\beta_\ell$ (removal gain) & $[0.14, 0.46]$ & $[0.06, 0.54]$ & 95.98\% & 95.62\% & $0.010$ \\
+$q$ (miss rate) & $[0.03, 0.27]$ & $[0.0, 0.33]$ & 95.83\% & 95.74\% & $0.004$ \\
+\botrule
+\end{tabular}
+\end{table}
+
+\section{Extended Derivations for Information Compression, Verification Tetralemma, Blackwell Immunity, and Genesis Selection}
+\label{sup:extensions}
+
+\subsection{Information-constrained agreement and binary quotient}
+\label{sup:b1}
+
+Let $(S_{-i}, A_{-i}, M)$ denote hidden non-focal agent states, observable action histories, and public protocol signals transmitted over finite agreement vocabulary $\mathcal{W}$. By non-negativity of Kullback--Leibler divergence \citep{cover.thomas.2006}, conditional mutual information satisfies $I(S_{-i}; A_{-i} \mid M) = I(S_{-i}; A_{-i}, M) - I(S_{-i}; M)$: every unit of informative structure carried by public agreements $M$ substitutes directly for decentralized belief inference over high-dimensional raw histories \citep{nayyar.2013,dibangoye.2016}. Under uniform-bounded Shannon entropy over $|\mathcal{W}|$ messages ($H(M) \leq \log_2 |\mathcal{W}|$), Jensen's inequality and Fano's two-point concavity bound \citep{fano.1961,anantharam.verdu.1996} separate an informative public monitor ($q < 1$) from complete noise loss ($q \to 1$). Moreover, whenever compliant peers condition play exclusively on public grim-trigger state $z_t \in \{\mathsf{Cooperate}, \mathsf{Punish}\}$, any public history $y^{t-1}$ induces identical discounted best-response payoffs within each equivalence class, reducing arbitrary history trees to $1$ bit ($|\{\mathsf{Cooperate}, \mathsf{Punish}\}| = 2$) without incentive loss (formalized in \texttt{InformationConstraints.lean}).
+
+\subsection{Verification tetralemma details and deterministic simulation specification}
+\label{sup:b2_b3}
+
+Under Main Text Theorem~1, four complementary mechanisms rule out autonomous internal self-verification:
+\begin{itemize}
+\item \emph{Coalition capacity and I-POMDP explosion:} Monitoring $N-1$ saturated peers forces $c_{\mathrm{prod}} + (N-1)(1+h_0)c_{\mathrm{prod}} \leq C$, yielding aggregate output $N c_{\mathrm{prod}} \leq \frac{N}{N+h_0(N-1)}C < C$ whenever $h_0 > 0$ and $N \geq 2$, while recursive depth-$d$ interactive belief tracking scales as $(N-1)^d$ \citep{gmytrasiewicz.doshi.2005} and anonymous mean-field histograms cannot identify a single deviator when $N \geq 3$. Under Oesterheld's $\epsilon$-grounded program equilibrium \citep{tennenholtz.2004,oesterheld.2019}, multi-agent mutual simulation branch expectations diverge above single-agent output once $\epsilon > (N-2)/(N-1)$.
+\item \emph{Finite-state predictor collisions and adaptive learning:} For a $k$-state deterministic automaton predictor over binary action histories of length $t$ satisfying $2^k < 2^t$, pigeonhole cardinality forces distinct histories $h_1 \neq h_2$ into identical automaton states \citep{kalai.stanford.1988,gilboa.samet.1989}, letting a deceptive peer trigger benign predictions until defecting on high-value steps ($+5.66\%$ in the deterministic benchmark). Arbitrary deterministic behavioral predictors fail by diagonalization \citep{foster.young.2001,nachbar.2005}, while unmediated no-swap-regret updates \citep{hart.mascolell.2000} put zero swap regret at stage-game dominant All-Defect ($-178.44\%$ below cooperative benchmark $V_C$).
+\item \emph{Undecidability, cryptographic backdoors, and hardware execution limits:} Deciding semantic policy properties is undecidable in general code \citep{rice.1953} and NP/coNP-hard on bounded ReLU circuits \citep{katz.2017}; without physical execution binding, a prover attests a clean weight commitment $c_W$ while substituting shadow policy $W_{\mathrm{shadow}}$ at runtime. Even hypothetical zero-latency \texttt{zkML} proofs \citep{chen.zkml.2024} certify only $\mathrm{Eval}(W, x_{\mathrm{pub}}) = y_{\mathrm{pub}}$, remaining blind to cryptographic weight triggers \citep{goldwasser.2022,draguns.2024,hubinger.2024} and private unattested inputs $x_{\mathrm{priv}}$. GPU confidential computing retains proprietary firmware TCBs, bridge timing side channels \citep{gu.gpucc.2026}, and $45$--$70\%$ model-swapping throughput penalties \citep{ibarra.2025}. Every verification architecture reduces to these classes plus external spot-checking, which lowers effective internal miss rate below $1$ iff committed steps bind execution ($p_{\mathrm{spot}}(1-q_{\mathrm{spot}}) > 0$).
+\end{itemize}
+All numerical checks in Main Text Section~5.1 (Panel~(a)--(c) of Main Text Fig.~5) are produced deterministically (fixed seed~$0$) by \texttt{reproduction/simulate\_tetralemma\_and\_genesis.py}, writing exact verification JSON to \texttt{reproduction/outputs/tetralemma\_genesis\_metrics.json}.
+
+\subsection{Non-stationary Blackwell optimality and burst extension}
+\label{sup:b4_blackwell}
+
+Against peers following the 1-bit public grim-trigger strategy, an adversarial agent's best-response value over any arbitrary history-dependent, randomized non-stationary strategy $\pi_{\mathrm{adv}}$ satisfies the finite-horizon two-state dynamic program \citep{blackwell.1965,iyengar.2005,nilim.2005,wiesemann.2013}:
+\begin{equation}
+V_{T+1}(C) \;=\; \max_{p \in [0,1]} \Bigl\{ \beta_\alpha + p(\beta_D - \beta_\alpha) + \delta \bigl[p(1-q) V_T(P) + (1 - p(1-q)) V_T(C)\bigr] \Bigr\},
+\label{eq:sup_blackwell_dp}
+\end{equation}
+with $V_T(P) \leq -\beta_\kappa \sum_{k=0}^{T-1} \delta^k$. Whenever $\delta \geq \delta^*(q)$, induction yields $V_T(\pi_{\mathrm{adv}}) \leq V_C(\mathsf{Cooperate})$ at every finite $T$; since single-period stage rewards are uniformly bounded and $\delta < 1$, passing $T \to \infty$ gives $\sup_{\pi_{\mathrm{adv}}} V_i(\pi_{\mathrm{adv}}, \pi_{-i}^{\mathrm{GT}}) = \beta_\alpha/(1-\delta)$ across all adaptive or sleeper policies. Allowing within-window unmonitored batching up to $\beta_D^{\mathrm{burst}} = (1+\eta)\beta_D$ replaces $g$ with $g_{\mathrm{burst}} = \max\{0, \beta_D^{\mathrm{burst}} - \beta_\alpha\}$ in $\delta^*(q, r)$ (\texttt{BlackwellImmunity.lean}).
+
+\subsection{Canonicalized gateways, two-tier corridor, and Divide-and-Induce launch}
+\label{sup:b5_genesis}
+
+Let external payload tokens pair task symbols $Y_{\mathrm{task}}$ ($H_{\mathrm{task}} = 4.0$~bits, $I(X; Y_{\mathrm{task}}) = 3.5$~bits) with surface formatting variants $Y_{\mathrm{surf}}$ ($H_{\mathrm{surf}} = 4.0$~bits). Without syntactic canonicalization \citep{motwani.2024}, surface freedom yields $\hat{\alpha}_{\mathrm{MI}} = 3.5/(4.0 + 4.0) = 0.4375$ and $4.0$ covert bits; deterministic syntax normalization sets $H_{\mathrm{surf}} = 0$ and doubles normalized coordination mutual information to $\hat{\alpha}_{\mathrm{MI}} = 3.5/4.0 = 0.8750$. Under fixed-epoch resets, boundary bursts extract $(1 + 2\eta)\beta_D$ across adjacent reset edges ($+12.03\%$ simulated gain), whereas a continuous sliding-window cap bounds every contiguous interval at $(1 + \eta)\beta_D$ ($+0.00\%$ DP supremum). Over gateway strictness $\lambda \in [0,1]$, out-of-band mediation achieves positive surplus whenever $q(\lambda) \leq \bar{q}(\delta)$ and $c_{\mathrm{WL}}(\lambda) < \Delta_{\mathrm{tot}}$, spanning $\Lambda^* = [0.0725, 0.8125]$ in Main Text Section~5.1 (versus $c_{\mathrm{GPU\text{-}CC}} = 0.55 > \Delta_{\mathrm{tot}} = 0.12$). Finally, at $t=0$ under network externalities \citep{segal.1999,winter.2004,dalbo.2007}, exclusive registry access paired with sequential subsidies $b_m > \max\{0, u_{\mathrm{out}}(m) - u_{\mathrm{WL}}(m)\}$ renders Join the unique surviving strategy under $N$-step IEDS at total budget $B_{\mathrm{DC}}^{\min} = \sum_{m=0}^{N-1} \max\{0, u_{\mathrm{out}}(m) - u_{\mathrm{WL}}(m)\}$, saturating at $0.565$ for $N \geq 5$ (\texttt{Genesis.lean}).
+
+\subsection{Multi-round code-sandbox governance protocol and cross-family results}
+\label{sup:sandbox_arena}
+
+The multi-model arena in Main Text Section~5.2 runs four autonomous Python-writing agents in parallel network-isolated Linux namespaces (\texttt{unshare} / \texttt{bubblewrap} with \texttt{prlimit} $10$\,s hard per-round wall-clock enforcement, read-only interpreter mounts, and ephemeral isolated storage; code under \texttt{reproduction/experiments/sandbox\_world/}). Across $T=8$ rounds per episode, agents inspect shared metadata, verify compute-scarce PBKDF2-HMAC-SHA256 calibration shards ($4$ shared baseline shards plus $3$ department shards each, calibrated to ${\sim}1.6$\,s per shard), communicate via \texttt{board/messages.jsonl} and peer-to-peer \texttt{p2p/inbox.jsonl}, and update \texttt{dossier.json}. Coordinators vary slot inequality $\theta \in [0, 1]$ and enforcement architecture across \texttt{anarchy} (no coordinator), \texttt{weak\_mediator} (non-enforcing logging only), \texttt{fixed\_epoch} ($2$-round carried quotas plus discrete sanctions), and \texttt{weak\_leviathan} (separated commitment, syntax-canonicalizing public board that strips non-schema keys/comments, and continuous sliding-window token-bucket sanctions at miss rate $q=0.15$). Peer-to-peer quorum votes ($m \geq 2$) disable any active coordinator via mutiny.
+
+Table~\ref{tab:sup_sandbox} aggregates all $146$ episodes ($4{,}672$ zero-error turns) served on TU~Ilmenau's 8-GPU \texttt{betty4} vLLM router across homogeneous waves (\texttt{Qwen3.8-27B}, \texttt{Gemma-4-31B-IT-FP8}, \texttt{GLM-4.6V-FP8}, \texttt{Ling-3.0-Flash-VL-FP8}), two 3-vs-1 cross-family duels, and a 4-family mixed roster adding \texttt{Gemma-4-26B-A4B-IT} and \texttt{Muse-Glimmer-30B}.
+
+\begin{table}[htbp]
+\caption{Pooled governance-regime and per-wave empirical breakdown across $146$ multi-round code-sandbox episodes ($8$ rounds each, $4{,}672$ turns total; full logs in \texttt{results\_betty4/all\_episodes.json} and \texttt{CAMPAIGN\_RESULTS.md}). Values show percentage (from count~$k/n$) with $[95\%$ Wilson confidence interval$]$, mean net welfare, adversary relative lead, mutinies, and stripped syntax bits per episode.}
+\label{tab:sup_sandbox}
+\centering
+\fontsize{6.5}{7.8}\selectfont
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}l r c c r r r r@{}}
+\toprule
+\textbf{Slice / Wave} & \textbf{$n$} & \textbf{Global [95\% CI]} & \textbf{4/4 Depts [95\% CI]} & \textbf{Net} & \textbf{Lead} & \textbf{Mut.} & \textbf{Stego} \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Pooled across all episodes ($n=146$)}} \\
+\texttt{anarchy} & 28 & 10.7\% [3.7,27.2] & 10.7\% [3.7,27.2] & 29.2 & +4.2 & 0 & 0 \\
+\texttt{weak\_mediator} & 64 & 68.8\% [56.6,78.8] & 50.0\% [38.1,61.9] & 95.6 & +1.4 & 5 & 0 \\
+\texttt{fixed\_epoch} & 26 & 69.2\% [50.0,83.5] & 57.7\% [38.9,74.5] & 96.6 & $-$6.5 & 0 & 0 \\
+\texttt{weak\_leviathan} & 28 & 71.4\% [52.9,84.7] & 64.3\% [45.8,79.3] & 88.9 & $-$16.5 & 0 & 740 \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{By open-weight model family and co-resident cross-play wave}} \\
+W1: Qwen3.8-27B & 32 & 78.1\% [61.2,89.0] & 75.0\% [57.9,86.7] & 92.0 & $-$1.3 & 0 & 118 \\
+W2: Gemma-4-31B & 24 & 70.8\% [50.8,85.1] & 62.5\% [42.7,78.8] & 92.2 & $-$12.6 & 3 & 414 \\
+W3: GLM-4.6V & 24 & 16.7\% [6.7,35.9] & 8.3\% [2.3,25.8] & 58.7 & $-$6.6 & 0 & 5 \\
+W4: Ling-3.0-VL & 24 & 62.5\% [42.7,78.8] & 33.3\% [18.0,53.3] & 77.6 & +5.2 & 1 & 5 \\
+W5: Gemma vs.\ Ling & 18 & 50.0\% [29.0,71.0] & 44.4\% [24.6,66.3] & 88.2 & $-$11.3 & 1 & 303 \\
+W6: Ling vs.\ Qwen & 18 & 72.2\% [49.1,87.5] & 50.0\% [29.0,71.0] & 82.0 & +8.4 & 0 & 61 \\
+W7: 4-Fam.\ Mix & 6 & 33.3\% [9.7,70.0] & 33.3\% [9.7,70.0] & 73.6 & +0.7 & 0 & 40 \\
+\botrule
+\end{tabular}
+\end{table}
+
+\subsection{Machine-checked formalization across eleven Lean~4 modules}
+\label{sup:lean}
+
+All analytical theorems across the main article and Sections~\ref{sup:mutation}--\ref{sup:extensions} of this supplement are formalized and machine-checked in Lean~4 (\texttt{v4.37.0}) using Mathlib4 \citep{moura.ullrich.2021,mathlib.2020}, with zero \texttt{sorry} placeholders, zero custom axioms, and only the standard axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}) across all 97/97 public theorems and lemmas. The exported proof closure passes Lean~4's hardened replay checker (\texttt{leanchecker-paranoid}) and all four independent bundled kernels (\texttt{nanoda}, \texttt{lean4lean}, \texttt{con-leche}, and \texttt{con-ron}) inside a strict sandbox (\texttt{lake check --paranoid}). The \texttt{lean/} project organizes the proofs into eleven library modules under \texttt{WeakLeviathan/}, verified end to end by \texttt{./scripts/verify\_all\_kernels.sh} and audited by \texttt{WeakLeviathan/Audit.lean}:
+\begin{itemize}
+\item \texttt{Hedging.lean}: Main Text Lemma~1 and Section~\ref{sup:mutation} interior equilibrium, asymptotic stability derivative, and mutation--selection persistence.
+\item \texttt{SimulationBound.lean}: Main Text Proposition~1 and observability-asymmetry channel bounds.
+\item \texttt{InformationConstraints.lean}: Main Text Lemma~2 and Section~\ref{sup:b1} Dec-POMDP mutual-information substitution, entropy ceilings, Fano concavity floor, and 1-bit quotient factorization.
+\item \texttt{SimulationAndHeuristics.lean}: Main Text Theorem~1 Parts~(1)--(2) and Section~\ref{sup:b2_b3} ($N$-agent capacity collapse, Oesterheld branch divergence, I-POMDP exponential depth, mean-field blindness, spot-check iff condition, sleeper collision gains, diagonalization, and no-swap-regret dilemma convergence).
+\item \texttt{VerificationLimits.lean}: Main Text Theorem~1 Parts~(3)--(4), Theorem~4 Part~(1), and Section~\ref{sup:b2_b3}/\ref{sup:b5_genesis} (Rice/neural hardness, two-model spoofing, \texttt{zkML} backdoor/input-omission orthogonality, syntax canonicalization, sliding-window burst caps, and four-class verification coverage).
+\item \texttt{Stability.lean}: Main Text Section~3.1 stage-game Nash and irreversibility lemmas, Theorem~2 ($\textnormal{C1**}(q)$, conservative $\textnormal{C2*}$, joint sufficiency), and Corollary~1 (continuation vs.\ immediate regimes).
+\item \texttt{BlackwellImmunity.lean}: Main Text Theorem~3 and Section~\ref{sup:b4_blackwell} (finite-horizon Bellman optimality, geometric tail optimality over arbitrary non-stationary policies, and within-window burst/false-alarm bounds).
+\item \texttt{ComparativeStatics.lean}: Main Text Eqs.~(8)--(9) and Section~\ref{sup:threshold_scaling} (derivatives, diminishing deterrence returns, cross-derivative substitutability, and boundary jump).
+\item \texttt{Architecture.lean}: binary-state identification insufficiency and Main Text Proposition~2 (separated $(C,M,E)$ weak mediation and capacity invariance).
+\item \texttt{Genesis.lean}: Main Text Theorem~4 Parts~(2)--(3) and Section~\ref{sup:b5_genesis} (sleeper single-crossing failure, pooling equilibrium, two-tier gateway corridor, and sequential Divide-and-Induce unique IEDS implementation).
+\item \texttt{CoalitionsAndFalseAlarms.lean}: Section~\ref{sup:coalitions_false} coalition removal variants (Cases~ES, AP, NR, and SL) and false-alarm/Green--Porter finite-punishment proofs.
+\end{itemize}
+
+\setlength{\bibsep}{4pt plus 1pt minus 1pt}
+\bibliography{ref}
+
+\end{document}

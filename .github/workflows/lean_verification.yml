@@ -1,0 +1,58 @@
+name: Lean 4 Multi-Kernel Verification
+
+on:
+  push:
+    branches:
+      - main
+      - 'venue/**'
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean_verification.yml'
+  pull_request:
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean_verification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-all-kernels:
+    name: Build, Axiom Audit, and 4-Independent + 2-C++ Kernel Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Enable Bubblewrap sandboxing for lake check --paranoid
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap jq
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --ro-bind / / true
+
+      - name: Build, replay leanchecker, and run whole-library axiom-audit
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+          leanchecker: true
+          axiom-audit: true
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
+          axiom-audit-root: "WeakLeviathan"
+
+      - name: Verify across all 4 independent kernels + hardened paranoid sandbox
+        working-directory: lean
+        env:
+          REQUIRE_SANDBOX: "1"
+        run: |
+          export PATH="${HOME}/.elan/bin:${PATH}"
+          TOOLCHAIN_BIN="$(dirname "$(elan which lean)")"
+          export PATH="${TOOLCHAIN_BIN}:${PATH}"
+          lake exe verify_proofs
+          ./scripts/verify_all_kernels.sh
